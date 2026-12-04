@@ -29,14 +29,14 @@ test.describe('UI final pass', () => {
   });
 
   test('document.title and nav label follow the language', async ({ page }) => {
-    await expect(page).toHaveTitle(/SharePoint Developer/);
+    await expect(page).toHaveTitle(/Software Engineer, SharePoint/);
     await expect(page.locator('#mainNav')).toHaveAttribute('aria-label', 'Primary');
     await page.click('#languageToggle');
-    await expect(page).toHaveTitle(/Desarrollador SharePoint/);
+    await expect(page).toHaveTitle(/Ingeniero de Software, SharePoint/);
     await expect(page.locator('#mainNav')).toHaveAttribute('aria-label', 'Principal');
     await expect(page.locator('#nav-about')).toHaveText('Sobre mí');
     await page.click('#languageToggle');
-    await expect(page).toHaveTitle(/SharePoint Developer/);
+    await expect(page).toHaveTitle(/Software Engineer, SharePoint/);
   });
 
   test('every work row and image tile opens its project', async ({ page }) => {
@@ -54,7 +54,7 @@ test.describe('UI final pass', () => {
   });
 
   test('skills category titles are h3', async ({ page }) => {
-    await expect(page.locator('h3.skill-cat-title')).toHaveCount(4);
+    await expect(page.locator('h3.skill-cat-title')).toHaveCount(5);
     await expect(page.locator('#skills h4')).toHaveCount(0);
   });
 });
