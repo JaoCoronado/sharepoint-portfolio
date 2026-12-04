@@ -1527,13 +1527,19 @@ footer {
 
 /* ── Certifications (inside Skills) ── */
 .certs-title {
-  margin: var(--space-12) 0 var(--space-4);
+  margin: 0 0 var(--space-4);
   font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: var(--weight-semi);
   letter-spacing: var(--tracking-tight);
   color: var(--text);
 }
+
+/* Second subheading in the section, after the certifications. */
+.skills-subtitle {
+  margin-top: var(--space-12);
+}
+
 .certs-grid {
   list-style: none;
   margin: 0;
