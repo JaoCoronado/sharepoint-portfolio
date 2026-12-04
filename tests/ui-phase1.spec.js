@@ -13,19 +13,18 @@ test.describe('UI phase 1', () => {
     await expect(page.locator('#languageToggle')).toBeFocused();
   });
 
-  test('keyboard open shows the card title and description in the modal', async ({ page }) => {
-    const card = page.locator('.project-card').first();
-    const title = (await card.locator('h3').textContent()).trim();
-    const desc = (await card.locator('p').textContent()).trim();
+  test('keyboard open shows the case title and a description in the modal', async ({ page }) => {
+    const card = page.locator('.case-row').first();
+    const title = (await card.locator('.case-title').textContent()).trim();
     await card.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('#modal')).toBeVisible();
     await expect(page.locator('#modal .modal-title')).toHaveText(title);
-    await expect(page.locator('#modal .modal-desc')).toHaveText(desc);
+    await expect(page.locator('#modal .modal-desc')).not.toBeEmpty();
   });
 
   test('Tab stays inside the modal and Escape returns focus to the card', async ({ page }) => {
-    const card = page.locator('.project-card').first();
+    const card = page.locator('.case-row').first();
     await card.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('#modal .close')).toBeFocused();
@@ -43,10 +42,10 @@ test.describe('UI phase 1', () => {
   });
 
   test('card cue is localized', async ({ page }) => {
-    const cue = page.locator('.project-card .card-cue').first();
-    await expect(cue).toContainText('View details');
+    const cue = page.locator('.case-row .card-cue').first();
+    await expect(cue).toContainText('See the screens');
     await page.click('#languageToggle');
-    await expect(cue).toContainText('Ver detalles');
+    await expect(cue).toContainText('Ver pantallas');
     await expect(cue.locator('.card-cue-arrow')).toHaveCount(1);
   });
 
@@ -59,16 +58,12 @@ test.describe('UI phase 1', () => {
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   });
 
-  test('cards in the first row share the same height', async ({ page }) => {
-    const boxes = await page.locator('.project-card:visible').evaluateAll((els) =>
-      els.map((el) => {
-        const r = el.getBoundingClientRect();
-        return { top: Math.round(el.offsetTop), height: r.height };
-      })
+  test('the two side tiles stack to the height of the main tile', async ({ page }) => {
+    const [main, a, b] = await page.locator('.work-tile').evaluateAll((els) =>
+      els.map((el) => el.getBoundingClientRect())
     );
-    const firstTop = boxes[0].top;
-    const row = boxes.filter((b) => b.top === firstTop);
-    expect(row.length).toBeGreaterThan(1);
-    row.forEach((b) => expect(Math.abs(b.height - row[0].height)).toBeLessThanOrEqual(1));
+    expect(Math.abs(a.left - b.left)).toBeLessThanOrEqual(1);
+    expect(Math.abs(a.top - main.top)).toBeLessThanOrEqual(1);
+    expect(Math.abs(b.bottom - main.bottom)).toBeLessThanOrEqual(1);
   });
 });

@@ -17,13 +17,6 @@ for (const lang of ['en', 'es']) {
         localStorage.setItem('theme', t);
       }, [lang, theme]);
       await page.goto('/');
-      // Reveal animations hide content until it intersects; force them visible.
-      await page.addStyleTag({
-        content: '.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }',
-      });
-      await page.evaluate(() => {
-        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-      });
       for (const [name, selector] of Object.entries(SECTIONS)) {
         const section = page.locator(selector);
         await section.scrollIntoViewIfNeeded();

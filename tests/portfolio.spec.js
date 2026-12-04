@@ -10,74 +10,49 @@ test.describe('Portfolio – Page Load', () => {
   });
 });
 
-test.describe('Portfolio – Project Cards', () => {
+test.describe('Portfolio – Work', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    // Wait for cards to be visible (IntersectionObserver adds .visible)
-    await page.waitForTimeout(600);
   });
 
-  test('renders 8 project cards', async ({ page }) => {
-    const cards = page.locator('.project-card');
-    await expect(cards).toHaveCount(8);
+  test('lists 3 featured case studies and 5 more projects', async ({ page }) => {
+    await expect(page.locator('.case-row')).toHaveCount(3);
+    await expect(page.locator('.more-row')).toHaveCount(5);
   });
 
-  test('each card has a title and image', async ({ page }) => {
-    const cards = page.locator('.project-card');
-    const count = await cards.count();
-    for (let i = 0; i < count; i++) {
-      const title = cards.nth(i).locator('h3');
-      const img = cards.nth(i).locator('img');
-      await expect(title).not.toBeEmpty();
-      await expect(img).toBeVisible();
+  test('every case study has a client, title and description', async ({ page }) => {
+    const rows = page.locator('.case-row');
+    for (let i = 0; i < 3; i++) {
+      for (const part of ['.case-client', '.case-title', '.case-desc']) {
+        await expect(rows.nth(i).locator(part)).not.toBeEmpty();
+      }
     }
   });
 
-  test('Flight booking card is present', async ({ page }) => {
-    const title = page.locator('#project8-title');
-    await expect(title).toContainText('Flight Booking');
+  test('the image band shows three real screens', async ({ page }) => {
+    const imgs = page.locator('.work-band .work-tile img');
+    await expect(imgs).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      await expect(imgs.nth(i)).toBeVisible();
+      const loaded = await imgs.nth(i).evaluate((img) => img.complete && img.naturalWidth > 0);
+      expect(loaded).toBe(true);
+    }
   });
 
-  test('Future You card is present', async ({ page }) => {
-    const title = page.locator('#project6-title');
-    await expect(title).toContainText('Future You');
+  test('Flight booking case is present', async ({ page }) => {
+    await expect(page.locator('#project8-title')).toContainText('Flight Booking');
   });
 
-  test('Self Nomination card is present', async ({ page }) => {
-    const title = page.locator('#project7-title');
-    await expect(title).toContainText('Self Nomination');
-  });
-});
-
-test.describe('Portfolio – Filter Bar', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('/');
-    await page.waitForTimeout(400);
+  test('Future You case is present', async ({ page }) => {
+    await expect(page.locator('#project6-title')).toContainText('Future You');
   });
 
-  test('SPFx filter shows only SPFx projects and hides others', async ({ page }) => {
-    await page.click('.filter-btn[data-filter="spfx"]');
-    await page.waitForTimeout(200);
-    const visible = page.locator('.project-card:not(.hidden)');
-    const hidden = page.locator('.project-card.hidden');
-    // SPFx projects: project6 (Future You) and project4 (Corporate Intranet)
-    await expect(visible).toHaveCount(2);
-    await expect(hidden).toHaveCount(6);
+  test('Self Nomination case is present', async ({ page }) => {
+    await expect(page.locator('#project7-title')).toContainText('Self Nomination');
   });
 
-  test('All filter restores all 8 cards', async ({ page }) => {
-    await page.click('.filter-btn[data-filter="spfx"]');
-    await page.waitForTimeout(200);
-    await page.click('.filter-btn[data-filter="all"]');
-    await page.waitForTimeout(200);
-    const cards = page.locator('.project-card:not(.hidden)');
-    await expect(cards).toHaveCount(8);
-  });
-
-  test('active class is applied to clicked filter button', async ({ page }) => {
-    const spfxBtn = page.locator('.filter-btn[data-filter="spfx"]');
-    await spfxBtn.click();
-    await expect(spfxBtn).toHaveClass(/active/);
+  test('the filter bar is gone', async ({ page }) => {
+    await expect(page.locator('.filter-btn')).toHaveCount(0);
   });
 });
 
@@ -88,13 +63,13 @@ test.describe('Portfolio – Modal', () => {
   });
 
   test('clicking a card opens the modal', async ({ page }) => {
-    await page.locator('.project-card').first().click();
+    await page.locator('.case-row').first().click();
     const modal = page.locator('#modal');
     await expect(modal).toBeVisible();
   });
 
   test('modal contains at least one image', async ({ page }) => {
-    await page.locator('.project-card').first().click();
+    await page.locator('.case-row').first().click();
     await page.waitForTimeout(200);
     const imgs = page.locator('#modal-content img');
     const count = await imgs.count();
@@ -102,7 +77,7 @@ test.describe('Portfolio – Modal', () => {
   });
 
   test('close button hides the modal', async ({ page }) => {
-    await page.locator('.project-card').first().click();
+    await page.locator('.case-row').first().click();
     await page.waitForTimeout(200);
     await page.locator('.close').click();
     const modal = page.locator('#modal');
@@ -110,7 +85,7 @@ test.describe('Portfolio – Modal', () => {
   });
 
   test('Escape key closes the modal', async ({ page }) => {
-    await page.locator('.project-card').first().click();
+    await page.locator('.case-row').first().click();
     await page.waitForTimeout(200);
     await page.keyboard.press('Escape');
     const modal = page.locator('#modal');
@@ -146,17 +121,14 @@ test.describe('Portfolio – Language Toggle', () => {
 });
 
 test.describe('Portfolio – Responsive', () => {
-  test('grid collapses to single column at 375px', async ({ page }) => {
+  test('work section stacks to a single column at 375px', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
-    await page.waitForTimeout(400);
-    const grid = page.locator('.projects-grid');
-    const templateColumns = await grid.evaluate((el) =>
-      window.getComputedStyle(el).gridTemplateColumns
+    const cols = await page.locator('.work-inner').evaluate((el) =>
+      getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length
     );
-    // At 375px, minmax(300px, 1fr) produces a single column
-    // The value should NOT contain multiple column widths
-    const columnCount = templateColumns.trim().split(/\s+/).length;
-    expect(columnCount).toBe(1);
+    expect(cols).toBe(1);
+    const sticky = await page.locator('.work-title').evaluate((el) => getComputedStyle(el).position);
+    expect(sticky).toBe('static');
   });
 });

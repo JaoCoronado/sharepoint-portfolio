@@ -39,21 +39,17 @@ test.describe('UI final pass', () => {
     await expect(page).toHaveTitle(/SharePoint Developer/);
   });
 
-  test('React filter shows only react-tagged cards and sets aria-pressed', async ({ page }) => {
-    const btn = page.locator('.filter-btn[data-filter="react"]');
-    await btn.click();
-    await expect(btn).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#filter-all')).toHaveAttribute('aria-pressed', 'false');
-    const result = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('.project-card')).map((c) => ({
-        hidden: c.classList.contains('hidden'),
-        tagged: (c.dataset.tags || '').split(' ').includes('react'),
-      }))
-    );
-    expect(result.length).toBeGreaterThan(0);
-    for (const r of result) expect(r.hidden).toBe(!r.tagged);
-    const shown = result.filter((r) => !r.hidden).length;
-    await expect(page.locator('#filter-status')).toHaveText(shown + ' projects shown');
+  test('every work row and image tile opens its project', async ({ page }) => {
+    const triggers = page.locator('.case-row, .more-row, .work-tile');
+    const count = await triggers.count();
+    expect(count).toBe(11);
+    for (let i = 0; i < count; i++) {
+      await triggers.nth(i).click();
+      await expect(page.locator('#modal')).toBeVisible();
+      await expect(page.locator('#modal .modal-title')).not.toBeEmpty();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#modal')).toBeHidden();
+    }
   });
 
   test('skills category titles are h3', async ({ page }) => {

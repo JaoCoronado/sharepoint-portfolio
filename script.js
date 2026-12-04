@@ -57,12 +57,8 @@ const projectImages = {
 // ── Translations ──
 const translations = {
   en: {
-    'hero-badge':          'Open to senior roles · freelance',
-    'hero-name':           'Jair Y. Coronado A.',
-    'hero-title':          'Senior Software Engineer · SharePoint Developer',
-    'hero-tagline':        '6+ years building Microsoft 365 and frontend solutions for enterprise clients like AT&T and Southwest Airlines. SPFx, Power Platform, React, TypeScript and AI-assisted development.',
-    'hero-cta-projects':   'View Projects',
-    'hero-cta-contact':    'Contact Me',
+    'hero-tagline':        'Senior Software Engineer at Omnicom. 6+ years of Microsoft 365 and frontend work for clients like AT&T and Southwest Airlines, with AI-assisted development in the daily workflow.',
+    'hero-cta-projects':   'View my work',
     'exp-section-title':   'Experience',
     'exp1-role':           'Senior Software Engineer',
     'exp1-period':         'Jul 2025 – May 2026',
@@ -102,23 +98,15 @@ const translations = {
     'exp3-b2':             'Managed portal content through SharePoint lists and libraries, integrating both internal and external data sources',
     'exp4-b2':             'Handled full project delivery: requirements gathering, solution design, negotiation, and frontend development using JS, jQuery, Bootstrap, HTML5, and CSS3',
     'exp5-b2':             'Administered SharePoint Online environments — created and configured sites, lists, and Master Pages while defining technical requirements with clients',
-    'proj-section-title':  'Projects',
+    'proj-section-title':  'Selected ',
     'project1-title':      'Financial Operations Management',
-    'project1-desc':       'Developed a SharePoint-based system using JavaScript, CSS, and HTML for web components, Power Automate for document creation and approvals, and SharePoint Online for secure storage.',
     'project2-title':      'Company Voting System',
-    'project2-desc':       'Designed a secure voting system using SharePoint, JavaScript, and Bootstrap, implementing real-time reporting and encrypted voting processes.',
     'project3-title':      'Corporate Requests System',
-    'project3-desc':       'Created a ticketing system for pricing offers and product management, integrated with Power Automate for approvals and Excel exports.',
     'project4-title':      'Corporate Intranet Portal',
-    'project4-desc':       'Migrated a legacy intranet to SharePoint using SPFx, React, and TypeScript, enabling role-based content management and scalable deployment.',
     'project5-title':      'P10 Intranet Portal',
-    'project5-desc':       'Created an intranet portal for P10 Holdings with real-time stock ticker and SharePoint-based content management.',
-    'project6-title':      'Future You – Learning Platform',
-    'project6-desc':       'Developed an SPFx platform for AT&T enabling personalized learning paths, career growth tracking, and talent retention tools to help collaborators grow within the company.',
+    'project6-title':      'Future You learning platform',
     'project7-title':      'Self Nomination Portal',
     'project8-title':      'Flight Booking Platform',
-    'project8-desc':       'Built frontend features for a flight booking platform on a micro frontends architecture, integrating third-party components into the confirmation flow and strengthening visual regression testing in CI. Worked with React and TypeScript, using Kiro and Claude Code to analyze and implement tickets.',
-    'project7-desc':       'Built a Power Apps solution to track self-nomination workflows for training courses — covering open access enrollment, supervisor review, and HRBP approval stages.',
     'skills-title':        'Skills',
     'skill-cat1':          'SharePoint / M365',
     'skill-cat2':          'Frontend',
@@ -126,19 +114,15 @@ const translations = {
     'skill-cat4':          'DevOps / Tools',
     'contact-title':       'Contact',
     'contact-tagline':     'Open to new opportunities and freelance projects.',
-    'stat1-label':         'SPFx solutions in production',
-    'stat2-label':         'users impacted',
-    'stat3-label':         'years of experience',
-    'stat4-label':         'freelance clients delivered',
     'form-label-name':     'Name',
     'form-label-email':    'Email',
     'form-label-msg':      'Message',
     'form-submit':         'Send Message',
-    'hero-cta-cv':         'Download CV',
+    'hero-cta-cv':         'Download CV (PDF)',
     'skip-link':           'Skip to content',
     'nav-about':           'About',
     'nav-experience':      'Experience',
-    'nav-projects':        'Projects',
+    'nav-projects':        'Work',
     'nav-skills':          'Skills',
     'nav-contact':         'Contact',
     'certs-title':         'Certifications',
@@ -151,7 +135,6 @@ const translations = {
     'cert4-verify':        'Verify credential',
     'cert5-verify':        'Verify credential',
     'hero-location':       'Bogotá, Colombia · English B2',
-    'filter-all':          'All',
     'exp1-client':         'Client: AT&T',
     'exp3-client':         'Client: P10 Holdings',
     'card-client-p6':      'AT&T · Omnicom',
@@ -162,14 +145,22 @@ const translations = {
     'card-client-p1':      'Independent',
     'card-client-p2':      'Independent',
     'card-client-p3':      'Independent',
+    'hero-lead':           'Jair Coronado builds SharePoint and Power Platform solutions for ',
+    'hero-lead-em':        'enterprise teams.',
+    'hero-availability':   'Open to senior and freelance roles',
+    'proof1-figure':       '9 SPFx solutions',
+    'proof1-label':        'running in production',
+    'proof2-figure':       '10,000+ users',
+    'proof2-label':        'on workflows I automated at AT&T',
+    'proj-section-em':     'work',
+    'case8-desc':          'Frontend features on a micro frontends booking platform: third-party integrations in the confirmation flow and stronger visual regression tests in CI.',
+    'case7-desc':          'Power Apps app for training program nominations, with open enrollment, supervisor review and HRBP approval.',
+    'case6-desc':          'SPFx platform with personalized learning paths, career growth tracking and talent retention tools.',
+    'more-title':          'More projects',
   },
   es: {
-    'hero-badge':          'Abierto a roles senior · freelance',
-    'hero-name':           'Jair Y. Coronado A.',
-    'hero-title':          'Ingeniero de Software Senior · Desarrollador SharePoint',
-    'hero-tagline':        'Más de 6 años construyendo soluciones Microsoft 365 y frontend para clientes enterprise como AT&T y Southwest Airlines. SPFx, Power Platform, React, TypeScript y desarrollo asistido por IA.',
-    'hero-cta-projects':   'Ver Proyectos',
-    'hero-cta-contact':    'Contáctame',
+    'hero-tagline':        'Ingeniero de Software Senior en Omnicom. Más de 6 años de trabajo en Microsoft 365 y frontend para clientes como AT&T y Southwest Airlines, con desarrollo asistido por IA en el día a día.',
+    'hero-cta-projects':   'Ver mi trabajo',
     'exp-section-title':   'Experiencia',
     'exp1-role':           'Ingeniero de Software Senior',
     'exp1-period':         'Jul 2025 – May 2026',
@@ -209,23 +200,15 @@ const translations = {
     'exp3-b2':             'Gestioné el contenido del portal mediante listas y bibliotecas de SharePoint, integrando fuentes de datos internas y externas',
     'exp4-b2':             'Gestioné la entrega end-to-end de proyectos: levantamiento de requerimientos, diseño de soluciones, negociación y desarrollo frontend con JS, jQuery, Bootstrap, HTML5 y CSS3',
     'exp5-b2':             'Administré entornos de SharePoint Online — creé y configuré sitios, listas y Master Pages mientras definía requerimientos técnicos con los clientes',
-    'proj-section-title':  'Proyectos',
+    'proj-section-title':  'Trabajo ',
     'project1-title':      'Gestión de Operaciones Financieras',
-    'project1-desc':       'Desarrollé un sistema basado en SharePoint usando JavaScript, CSS y HTML para componentes web, Power Automate para creación y aprobación de documentos, y SharePoint Online para almacenamiento seguro.',
     'project2-title':      'Sistema de Votación Empresarial',
-    'project2-desc':       'Diseñé un sistema de votación seguro usando SharePoint, JavaScript y Bootstrap, implementando reportes en tiempo real y procesos de votación cifrados.',
     'project3-title':      'Sistema de Solicitudes Corporativas',
-    'project3-desc':       'Creé un sistema de gestión de solicitudes y ofertas de precios integrado con Power Automate para aprobaciones y exportaciones a Excel.',
     'project4-title':      'Portal de Intranet Corporativa',
-    'project4-desc':       'Migré una intranet heredada a SharePoint con SPFx, React y TypeScript, habilitando gestión de contenido por roles y despliegue escalable.',
     'project5-title':      'Portal Intranet P10',
-    'project5-desc':       'Creé un portal intranet para P10 Holdings con ticker bursátil en tiempo real y gestión de contenido basada en SharePoint.',
-    'project6-title':      'Future You – Plataforma de Aprendizaje',
-    'project6-desc':       'Desarrollé una plataforma SPFx para AT&T con rutas de aprendizaje personalizadas, seguimiento de crecimiento profesional y herramientas de retención de talento.',
+    'project6-title':      'Future You: plataforma de aprendizaje',
     'project7-title':      'Portal de Auto-Nominación',
     'project8-title':      'Plataforma de Reservas de Vuelos',
-    'project8-desc':       'Desarrollé funcionalidades frontend para una plataforma de reservas de vuelos con arquitectura de micro frontends, integrando componentes de terceros en el flujo de confirmación y fortaleciendo las pruebas de regresión visual en CI. Trabajé con React y TypeScript, apoyado en Kiro y Claude Code para el análisis y la implementación de tickets.',
-    'project7-desc':       'Desarrollé una solución en Power Apps para gestionar nominaciones a cursos de formación, incluyendo acceso abierto, revisión de supervisores y aprobación de HRBPs.',
     'skills-title':        'Habilidades',
     'skill-cat1':          'SharePoint / M365',
     'skill-cat2':          'Frontend',
@@ -233,19 +216,15 @@ const translations = {
     'skill-cat4':          'DevOps / Herramientas',
     'contact-title':       'Contacto',
     'contact-tagline':     'Disponible para nuevas oportunidades y proyectos freelance.',
-    'stat1-label':         'soluciones SPFx en producción',
-    'stat2-label':         'usuarios impactados',
-    'stat3-label':         'años de experiencia',
-    'stat4-label':         'clientes freelance entregados',
     'form-label-name':     'Nombre',
     'form-label-email':    'Correo',
     'form-label-msg':      'Mensaje',
     'form-submit':         'Enviar Mensaje',
-    'hero-cta-cv':         'Descargar CV',
+    'hero-cta-cv':         'Descargar CV (PDF)',
     'skip-link':           'Saltar al contenido',
     'nav-about':           'Sobre mí',
     'nav-experience':      'Experiencia',
-    'nav-projects':        'Proyectos',
+    'nav-projects':        'Trabajo',
     'nav-skills':          'Habilidades',
     'nav-contact':         'Contacto',
     'certs-title':         'Certificaciones',
@@ -258,7 +237,6 @@ const translations = {
     'cert4-verify':        'Ver credencial',
     'cert5-verify':        'Ver credencial',
     'hero-location':       'Bogotá, Colombia · Inglés B2',
-    'filter-all':          'Todos',
     'exp1-client':         'Cliente: AT&T',
     'exp3-client':         'Cliente: P10 Holdings',
     'card-client-p6':      'AT&T · Omnicom',
@@ -269,6 +247,42 @@ const translations = {
     'card-client-p1':      'Independiente',
     'card-client-p2':      'Independiente',
     'card-client-p3':      'Independiente',
+    'hero-lead':           'Jair Coronado construye soluciones de SharePoint y Power Platform para ',
+    'hero-lead-em':        'grandes empresas.',
+    'hero-availability':   'Abierto a roles senior y freelance',
+    'proof1-figure':       '9 soluciones SPFx',
+    'proof1-label':        'en producción',
+    'proof2-figure':       '10.000+ usuarios',
+    'proof2-label':        'en flujos que automaticé en AT&T',
+    'proj-section-em':     'destacado',
+    'case8-desc':          'Funcionalidades frontend en una plataforma de reservas con micro frontends: integraciones de terceros en el flujo de confirmación y pruebas de regresión visual más sólidas en CI.',
+    'case7-desc':          'App en Power Apps para nominaciones a programas de formación, con inscripción abierta, revisión del supervisor y aprobación de HRBP.',
+    'case6-desc':          'Plataforma SPFx con rutas de aprendizaje personalizadas, seguimiento del crecimiento profesional y herramientas de retención de talento.',
+    'more-title':          'Más proyectos',
+  },
+};
+
+// Long project descriptions, shown only inside the screenshots modal.
+const modalDescs = {
+  en: {
+    'project1-desc': 'Developed a SharePoint-based system using JavaScript, CSS, and HTML for web components, Power Automate for document creation and approvals, and SharePoint Online for secure storage.',
+    'project2-desc': 'Designed a secure voting system using SharePoint, JavaScript, and Bootstrap, implementing real-time reporting and encrypted voting processes.',
+    'project3-desc': 'Created a ticketing system for pricing offers and product management, integrated with Power Automate for approvals and Excel exports.',
+    'project4-desc': 'Migrated a legacy intranet to SharePoint using SPFx, React, and TypeScript, enabling role-based content management and scalable deployment.',
+    'project5-desc': 'Created an intranet portal for P10 Holdings with real-time stock ticker and SharePoint-based content management.',
+    'project6-desc': 'Developed an SPFx platform for AT&T enabling personalized learning paths, career growth tracking, and talent retention tools to help collaborators grow within the company.',
+    'project8-desc': 'Built frontend features for a flight booking platform on a micro frontends architecture, integrating third-party components into the confirmation flow and strengthening visual regression testing in CI. Worked with React and TypeScript, using Kiro and Claude Code to analyze and implement tickets.',
+    'project7-desc': 'Built a Power Apps solution to track self-nomination workflows for training courses — covering open access enrollment, supervisor review, and HRBP approval stages.',
+  },
+  es: {
+    'project1-desc': 'Desarrollé un sistema basado en SharePoint usando JavaScript, CSS y HTML para componentes web, Power Automate para creación y aprobación de documentos, y SharePoint Online para almacenamiento seguro.',
+    'project2-desc': 'Diseñé un sistema de votación seguro usando SharePoint, JavaScript y Bootstrap, implementando reportes en tiempo real y procesos de votación cifrados.',
+    'project3-desc': 'Creé un sistema de gestión de solicitudes y ofertas de precios integrado con Power Automate para aprobaciones y exportaciones a Excel.',
+    'project4-desc': 'Migré una intranet heredada a SharePoint con SPFx, React y TypeScript, habilitando gestión de contenido por roles y despliegue escalable.',
+    'project5-desc': 'Creé un portal intranet para P10 Holdings con ticker bursátil en tiempo real y gestión de contenido basada en SharePoint.',
+    'project6-desc': 'Desarrollé una plataforma SPFx para AT&T con rutas de aprendizaje personalizadas, seguimiento de crecimiento profesional y herramientas de retención de talento.',
+    'project8-desc': 'Desarrollé funcionalidades frontend para una plataforma de reservas de vuelos con arquitectura de micro frontends, integrando componentes de terceros en el flujo de confirmación y fortaleciendo las pruebas de regresión visual en CI. Trabajé con React y TypeScript, apoyado en Kiro y Claude Code para el análisis y la implementación de tickets.',
+    'project7-desc': 'Desarrollé una solución en Power Apps para gestionar nominaciones a cursos de formación, incluyendo acceso abierto, revisión de supervisores y aprobación de HRBPs.',
   },
 };
 
@@ -306,7 +320,7 @@ const uiStrings = {
     docDesc:     'Senior Software Engineer & SharePoint Developer. SPFx, Power Platform, React, TypeScript. 6+ years building Microsoft 365 solutions for enterprise clients.',
     navLabel:    'Primary',
     projectsShown: (n) => n + (n === 1 ? ' project shown' : ' projects shown'),
-    cardCue:     'View details',
+    cardCue:     'See the screens',
     themeToggle: 'Dark mode',
     modalClose:  'Close',
     modalEmpty:  'No additional images available.',
@@ -318,7 +332,7 @@ const uiStrings = {
     docDesc:     'Ingeniero de Software Senior y Desarrollador SharePoint. SPFx, Power Platform, React, TypeScript. Más de 6 años construyendo soluciones Microsoft 365 para clientes enterprise.',
     navLabel:    'Principal',
     projectsShown: (n) => n + (n === 1 ? ' proyecto visible' : ' proyectos visibles'),
-    cardCue:     'Ver detalles',
+    cardCue:     'Ver pantallas',
     themeToggle: 'Modo oscuro',
     modalClose:  'Cerrar',
     modalEmpty:  'No hay imágenes adicionales disponibles.',
@@ -352,17 +366,17 @@ window.openModal = function (projectId) {
   modalContent.textContent = '';
   const base = projectId.replace('-images', '');
   const titleEl = document.getElementById(base + '-title');
-  const descEl = document.getElementById(base + '-desc');
+  const descText = (modalDescs[document.documentElement.lang] || modalDescs.en)[base + '-desc'];
   const label = titleEl ? titleEl.textContent.trim() : 'Project';
 
   const heading = document.createElement('h3');
   heading.className = 'modal-title';
   heading.textContent = label;
   modalContent.appendChild(heading);
-  if (descEl) {
+  if (descText) {
     const desc = document.createElement('p');
     desc.className = 'modal-desc';
-    desc.textContent = descEl.textContent.trim();
+    desc.textContent = descText;
     modalContent.appendChild(desc);
   }
 
@@ -434,17 +448,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ── Dark mode ──
   const themeToggle = document.getElementById('themeToggle');
-  const themeIcon   = document.getElementById('themeIcon');
   const saved = localStorage.getItem('theme');
   if (saved === 'dark') {
     document.body.classList.add('dark');
-    themeIcon.textContent = '☾';
   }
   themeToggle.setAttribute('aria-pressed', String(saved === 'dark'));
   themeToggle.addEventListener('click', function () {
     const isDark = document.body.classList.toggle('dark');
     themeToggle.setAttribute('aria-pressed', String(isDark));
-    themeIcon.textContent = isDark ? '☾' : '☀';
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   });
 
@@ -460,7 +471,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   let currentLang = detectInitialLang();
-  let filterAnnounced = false;
 
   function applyLanguage(lang) {
     document.documentElement.lang = lang;
@@ -487,7 +497,6 @@ document.addEventListener('DOMContentLoaded', function () {
       const el = document.getElementById(id);
       if (el) el.setAttribute('placeholder', text);
     });
-    if (typeof announceFilter === 'function' && filterAnnounced) announceFilter();
   }
 
   applyLanguage(currentLang);
@@ -496,124 +505,6 @@ document.addEventListener('DOMContentLoaded', function () {
     currentLang = currentLang === 'en' ? 'es' : 'en';
     localStorage.setItem('lang', currentLang);
     applyLanguage(currentLang);
-  });
-
-  // ── Filter bar ──
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.project-card');
-
-  function announceFilter() {
-    const status = document.getElementById('filter-status');
-    if (!status) return;
-    const shown = document.querySelectorAll('.project-card:not(.hidden)').length;
-    status.textContent = uiStrings[currentLang].projectsShown(shown);
-  }
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', function () {
-      filterBtns.forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-      const filter = btn.dataset.filter;
-      cards.forEach((card) => {
-        if (filter === 'all') {
-          card.classList.remove('hidden');
-        } else {
-          const tags = card.dataset.tags || '';
-          card.classList.toggle('hidden', !tags.includes(filter));
-        }
-      });
-      filterAnnounced = true;
-      announceFilter();
-    });
-  });
-
-  // ── Stats count-up animation ──
-  function animateCount(el) {
-    const target = parseInt(el.dataset.target, 10);
-    const suffix = el.dataset.suffix || '';
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.textContent = target + suffix;
-      return;
-    }
-    const duration = 1600;
-    const startTime = performance.now();
-
-    function step(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.floor(eased * target) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
-    }
-
-    requestAnimationFrame(step);
-  }
-
-  const statsBar = document.querySelector('.stats-bar');
-  if (statsBar) {
-    const statsObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            document.querySelectorAll('.stat-number[data-target]').forEach(animateCount);
-            statsObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    statsObserver.observe(statsBar);
-  }
-
-  // ── IntersectionObserver: project cards ──
-  const cardObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          cardObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
-
-  cards.forEach((card) => {
-    card.classList.add('card-pre-animate');
-    cardObserver.observe(card);
-    // Keyboard accessibility: the card acts as a button that opens the modal
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        card.click();
-      }
-    });
-  });
-
-  // ── IntersectionObserver: timeline & skill reveals ──
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, i * 80);
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-
-  document.querySelectorAll('.reveal').forEach((el) => {
-    revealObserver.observe(el);
   });
 
   // ── Scroll spy: highlight active nav link ──

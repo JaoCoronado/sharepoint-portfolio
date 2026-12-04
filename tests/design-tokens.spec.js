@@ -1,8 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
-// The hero and reveal entrances animate opacity from 0. Measuring colour or
-// size mid-flight reads a transient value, so every spec here runs with
-// reduced motion, where the stylesheet pins those elements to their end state.
+// Theme and hover transitions animate colour. Measuring mid-flight reads a
+// transient value, so every spec here runs with reduced motion, where the
+// stylesheet collapses transitions to 0.01ms.
 // This has to be emulateMedia on the page: test.use({ reducedMotion }) did not
 // reach the page here (matchMedia still reported no-preference).
 test.beforeEach(async ({ page }) => {
@@ -50,9 +50,19 @@ async function effectiveBg(locator) {
 
 const BODY_COPY = [
   { name: 'timeline bullet', selector: '.timeline-bullets li' },
-  { name: 'project description', selector: '.project-card:not(.hidden) .card-body p' },
-  { name: 'stat label', selector: '.stat-label' },
+  { name: 'hero tagline', selector: '.hero-tagline' },
+  { name: 'hero proof label', selector: '#proof1-label' },
+  { name: 'case description', selector: '.case-desc' },
   { name: 'contact tagline', selector: '.contact-tagline' },
+];
+
+// Metadata lines are set at 14px on purpose, so they are held to the
+// contrast floor but not the 16px body-copy floor.
+const META = [
+  { name: 'case client', selector: '.case-client' },
+  { name: 'more projects meta', selector: '.more-meta' },
+  { name: 'certification meta', selector: '.cert-meta' },
+  { name: 'hero location', selector: '.hero-location' },
 ];
 
 test.describe('type scale', () => {
@@ -150,8 +160,10 @@ test.describe('colour contrast', () => {
       await page.goto('/');
       if (theme === 'dark') {
         await page.evaluate(() => document.body.classList.add('dark'));
+        // Let the 0.01ms reduced-motion colour transition settle before reading.
+        await page.waitForTimeout(50);
       }
-      for (const { name, selector } of BODY_COPY) {
+      for (const { name, selector } of [...BODY_COPY, ...META]) {
         const el = page.locator(selector).first();
         const fg = await el.evaluate((n) => getComputedStyle(n).color);
         const bg = await effectiveBg(el);
@@ -163,10 +175,10 @@ test.describe('colour contrast', () => {
 
   test('hero text clears 4.5:1 against the hero surface', async ({ page }) => {
     await page.goto('/');
-    const heroBg = await page.locator('.hero-section').evaluate(
+    const heroBg = await page.locator('.hero').evaluate(
       (el) => getComputedStyle(el).backgroundColor
     );
-    for (const selector of ['.hero-title', '.hero-location', '.hero-tagline']) {
+    for (const selector of ['.hero-heading', '#hero-lead-em', '.hero-location', '.hero-tagline']) {
       const el = page.locator(selector);
       const color = await el.evaluate((n) => getComputedStyle(n).color);
       const opacity = await el.evaluate((n) => parseFloat(getComputedStyle(n).opacity));
@@ -180,10 +192,10 @@ test.describe('colour contrast', () => {
 });
 
 test.describe('touch targets', () => {
-  test('nav controls and filters meet 44px', async ({ page }) => {
+  test('nav controls, hero actions and list rows meet 44px', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
-    for (const selector of ['#languageToggle', '#themeToggle', '.filter-btn']) {
+    for (const selector of ['#languageToggle', '#themeToggle', '.btn-primary', '.btn-cv', '.more-row', '.cert-verify']) {
       const box = await page.locator(selector).first().boundingBox();
       expect(box.height, `${selector} height`).toBeGreaterThanOrEqual(44);
     }
@@ -213,8 +225,9 @@ test.describe('timeline geometry', () => {
 const ACCENTED = [
   { name: 'tech chip', selector: '.badge' },
   { name: 'skill badge', selector: '.skill-badge' },
-  { name: 'card client label', selector: '.card-client' },
-  { name: 'stat figure', selector: '.stat-number' },
+  { name: 'hero accent words', selector: '.hero-em' },
+  { name: 'work accent word', selector: '.work-title .hero-em' },
+  { name: 'case cue', selector: '.card-cue' },
   { name: 'skill category title', selector: '.skill-cat-title' },
   { name: 'timeline role', selector: '.timeline-role' },
   { name: 'contact icon', selector: '.contact-icon' },
@@ -226,6 +239,8 @@ test.describe('accent', () => {
       await page.goto('/');
       if (theme === 'dark') {
         await page.evaluate(() => document.body.classList.add('dark'));
+        // Let the 0.01ms reduced-motion colour transition settle before reading.
+        await page.waitForTimeout(50);
       }
       for (const { name, selector } of ACCENTED) {
         const el = page.locator(selector).first();
@@ -271,7 +286,8 @@ test.describe('theming', () => {
   test('every themed surface actually darkens', async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => document.body.classList.add('dark'));
-    const surfaces = ['body', '.stats-bar', '.section-alt', '.project-card', '.timeline-content'];
+    await page.waitForTimeout(50);
+    const surfaces = ['body', '.hero', '.work-section', '.section-alt', '.timeline-content', '.cert-item'];
     for (const selector of surfaces) {
       const bg = await page.locator(selector).first().evaluate(
         (el) => getComputedStyle(el).backgroundColor
@@ -281,30 +297,59 @@ test.describe('theming', () => {
     }
   });
 
-  test('the hero name rule uses the accent in both themes', async ({ page }) => {
+  test('the hero accent words follow the accent in both themes', async ({ page }) => {
     await page.goto('/');
     for (const dark of [false, true]) {
       await page.evaluate((d) => document.body.classList.toggle('dark', d), dark);
-      const rule = await page.locator('.hero-name').evaluate(
-        (el) => getComputedStyle(el, '::after').backgroundColor
-      );
-      const accent = await page.evaluate(() =>
-        getComputedStyle(document.body).getPropertyValue('--accent').trim()
-      );
-      expect(accent, `--accent missing in ${dark ? 'dark' : 'light'}`).not.toBe('');
-      expect(rule, `hero rule colour in ${dark ? 'dark' : 'light'}`).toMatch(/^rgb/);
+      // Reduced motion still leaves a 0.01ms colour transition; let it settle.
+      await page.waitForTimeout(50);
+      const [color, token] = await page.locator('.hero-em').first().evaluate((el) => {
+        const probe = document.createElement('span');
+        probe.style.color = 'var(--accent-text)';
+        el.appendChild(probe);
+        const out = [getComputedStyle(el).color, getComputedStyle(probe).color];
+        probe.remove();
+        return out;
+      });
+      expect(color, `hero accent in ${dark ? 'dark' : 'light'}`).toBe(token);
     }
+  });
+
+  test('the theme toggle swaps its icon with the theme', async ({ page }) => {
+    await page.goto('/');
+    const visible = () => page.evaluate(() => ({
+      moon: getComputedStyle(document.querySelector('.icon-moon')).display !== 'none',
+      sun: getComputedStyle(document.querySelector('.icon-sun')).display !== 'none',
+    }));
+    expect(await visible()).toEqual({ moon: true, sun: false });
+    await page.click('#themeToggle');
+    expect(await visible()).toEqual({ moon: false, sun: true });
   });
 });
 
 test.describe('hero layout', () => {
-  test('the badge sits on its own line above the name', async ({ page }) => {
+  test('desktop meta row splits into three columns under the heading', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
-    const badge = await page.locator('.hero-badge').boundingBox();
-    const name = await page.locator('.hero-name').boundingBox();
-    expect(badge.y + badge.height, 'badge overlaps the name vertically')
-      .toBeLessThanOrEqual(name.y + 1);
+    const heading = await page.locator('.hero-heading').boundingBox();
+    const cols = await page.locator('.hero-meta > *').evaluateAll((els) =>
+      els.map((el) => el.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y }))
+    );
+    expect(cols).toHaveLength(3);
+    for (const c of cols) expect(c.y).toBeGreaterThan(heading.y + heading.height);
+    expect(cols[0].x).toBeLessThan(cols[1].x);
+    expect(cols[1].x).toBeLessThan(cols[2].x);
+  });
+
+  test('monospace is reserved for dates', async ({ page }) => {
+    await page.goto('/');
+    const mono = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('body *'))
+        .filter((el) => el.childElementCount === 0 && el.textContent.trim())
+        .filter((el) => getComputedStyle(el).fontFamily.includes('JetBrains Mono'))
+        .map((el) => el.className)
+    );
+    for (const cls of mono) expect(cls).toContain('timeline-period');
   });
 });
 
