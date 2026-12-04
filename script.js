@@ -370,12 +370,18 @@ function setPageInert(on) {
   });
 }
 
+// The .open class only drives the fade and lands a frame late, so keyboard
+// handling reads this flag, which is set the moment the modal opens.
+function isModalOpen() {
+  return document.getElementById('modal').dataset.open === 'true';
+}
+
 window.openModal = function (projectId) {
   const modal = document.getElementById('modal');
   const modalContent = document.getElementById('modal-content');
   const ui = currentUi();
   clearTimeout(modalHideTimer);
-  if (!modal.classList.contains('open')) window._modalLastFocused = document.activeElement;
+  if (!isModalOpen()) window._modalLastFocused = document.activeElement;
   modalContent.textContent = '';
   const base = projectId.replace('-images', '');
   const titleEl = document.getElementById(base + '-title');
@@ -411,6 +417,7 @@ window.openModal = function (projectId) {
   }
   modal.setAttribute('aria-label', ui.modalLabel(label));
   modal.style.display = 'block';
+  modal.dataset.open = 'true';
   document.body.style.overflow = 'hidden';
   setPageInert(true);
   requestAnimationFrame(() => modal.classList.add('open'));
@@ -423,7 +430,8 @@ window.openModal = function (projectId) {
 
 window.closeModal = function () {
   const modal = document.getElementById('modal');
-  if (!modal.classList.contains('open')) return;
+  if (!isModalOpen()) return;
+  modal.dataset.open = 'false';
   modal.classList.remove('open');
   document.body.style.overflow = '';
   setPageInert(false);
@@ -437,7 +445,7 @@ window.closeModal = function () {
 // Keep Tab / Shift+Tab inside the open modal.
 function trapModalFocus(e) {
   const modal = document.getElementById('modal');
-  if (!modal.classList.contains('open')) return;
+  if (!isModalOpen()) return;
   const focusable = Array.from(modal.querySelectorAll(
     'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
   )).filter((el) => !el.disabled);
@@ -592,7 +600,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   document.addEventListener('keydown', function (e) {
-    const modalOpen = document.getElementById('modal').classList.contains('open');
+    const modalOpen = isModalOpen();
     if (e.key === 'Escape' && modalOpen) window.closeModal();
     else if (e.key === 'Tab') trapModalFocus(e);
   });
