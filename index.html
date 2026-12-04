@@ -71,13 +71,13 @@
 
       <div class="work-band">
         <button type="button" class="work-tile work-tile--main" onclick="openModal('project8-images')">
-          <img src="images/project8.1.webp" alt="Flight Booking Platform: car rental step of the Southwest booking confirmation flow" width="1007" height="622" decoding="async" fetchpriority="high" />
+          <img id="tile8-img" src="images/project8.1.webp" alt="Flight Booking Platform: car rental step of the Southwest booking confirmation flow" width="1007" height="622" decoding="async" fetchpriority="high" />
         </button>
         <button type="button" class="work-tile" onclick="openModal('project7-images')">
-          <img src="images/project7.1.webp" alt="Self Nomination Portal for AT&amp;T" width="653" height="372" decoding="async" />
+          <img id="tile7-img" src="images/project7.1.webp" alt="Self Nomination Portal for AT&amp;T" width="653" height="372" decoding="async" />
         </button>
         <button type="button" class="work-tile" onclick="openModal('project6-images')">
-          <img src="images/project6.1.webp" alt="Future You learning platform for AT&amp;T" width="1007" height="584" decoding="async" />
+          <img id="tile6-img" src="images/project6.1.webp" alt="Future You learning platform for AT&amp;T" width="1007" height="584" decoding="async" />
         </button>
       </div>
     </section>
@@ -87,19 +87,19 @@
       <div class="work-inner">
         <h2 class="work-title"><span id="proj-section-title">Selected </span><em class="hero-em" id="proj-section-em">work</em></h2>
         <div class="work-list">
-          <button type="button" class="case-row" onclick="openModal('project8-images')">
+          <button type="button" class="case-row" onclick="openModal('project8-images')" aria-labelledby="project8-title" aria-describedby="card-client-p8 case8-desc">
             <span class="case-client" id="card-client-p8">Southwest Airlines · Omnicom</span>
             <span class="case-title" id="project8-title">Flight Booking Platform</span>
             <span class="case-desc" id="case8-desc">Frontend features on a micro frontends booking platform: third-party integrations in the confirmation flow and stronger visual regression tests in CI.</span>
             <span class="card-cue">See the screens <span class="card-cue-arrow" aria-hidden="true">→</span></span>
           </button>
-          <button type="button" class="case-row" onclick="openModal('project7-images')">
+          <button type="button" class="case-row" onclick="openModal('project7-images')" aria-labelledby="project7-title" aria-describedby="card-client-p7 case7-desc">
             <span class="case-client" id="card-client-p7">AT&amp;T · Omnicom</span>
             <span class="case-title" id="project7-title">Self Nomination Portal</span>
             <span class="case-desc" id="case7-desc">Power Apps app for training program nominations, with open enrollment, supervisor review and HRBP approval.</span>
             <span class="card-cue">See the screens <span class="card-cue-arrow" aria-hidden="true">→</span></span>
           </button>
-          <button type="button" class="case-row" onclick="openModal('project6-images')">
+          <button type="button" class="case-row" onclick="openModal('project6-images')" aria-labelledby="project6-title" aria-describedby="card-client-p6 case6-desc">
             <span class="case-client" id="card-client-p6">AT&amp;T · Omnicom</span>
             <span class="case-title" id="project6-title">Future You learning platform</span>
             <span class="case-desc" id="case6-desc">SPFx platform with personalized learning paths, career growth tracking and talent retention tools.</span>

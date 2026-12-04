@@ -555,19 +555,6 @@ button:focus-visible {
   transform: translateY(0);
 }
 
-/* Visually hidden, still announced by screen readers. */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* Primary action: a solid ink pill. Ink rather than teal keeps the accent
    for the words and the arrow cues; teal arrives on hover. */
 .btn-primary {
@@ -633,10 +620,6 @@ button:focus-visible {
 .section-container {
   max-width: var(--container-page);
   margin: 0 auto;
-}
-
-.section-container--wide {
-  max-width: var(--container-page);
 }
 
 /* Desktop: every section follows the Work band's 5/7 split, heading pinned
@@ -1363,7 +1346,8 @@ footer {
   @page { margin: 1.5cm 2cm; }
 
   .main-nav,
-  .hero-actions,
+  .btn-primary,
+  .btn-cv,
   .work-band,
   .card-cue,
   .contact-form,
@@ -1399,7 +1383,7 @@ footer {
 
   .work-inner { display: block; }
   .work-title { position: static; color: #111 !important; margin-bottom: var(--space-4); }
-  .case-title, .more-name { color: #111 !important; }
+  .case-title, .more-name, .more-title { color: #111 !important; }
   .case-client, .case-desc, .more-meta { color: #444 !important; }
   .case-row, .more-row { break-inside: avoid; padding: var(--space-3) 0; }
 
@@ -1408,8 +1392,7 @@ footer {
     background: transparent !important;
   }
 
-  .section-container,
-  .section-container--wide {
+  .section-container {
     max-width: 100%;
   }
 
@@ -1430,6 +1413,19 @@ footer {
 
 /* ── Responsive ──
    Breakpoints stay literal: custom properties are not valid in @media. */
+
+/* Tablet and small laptop: three meta columns leave the actions column too
+   narrow for the pill, so the tagline takes the full row above the other two. */
+@media (max-width: 1100px) {
+  .hero-meta {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--space-8);
+  }
+
+  .hero-tagline {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 768px) {
   :root {
     --gutter: var(--space-5);

@@ -45,7 +45,8 @@ test.describe('UI final pass', () => {
     expect(count).toBe(11);
     for (let i = 0; i < count; i++) {
       await triggers.nth(i).click();
-      await expect(page.locator('#modal')).toBeVisible();
+      // The .open class lands on the next animation frame; Escape before it is ignored.
+      await expect(page.locator('#modal')).toHaveClass(/open/);
       await expect(page.locator('#modal .modal-title')).not.toBeEmpty();
       await page.keyboard.press('Escape');
       await expect(page.locator('#modal')).toBeHidden();

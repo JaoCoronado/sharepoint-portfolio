@@ -286,6 +286,21 @@ const modalDescs = {
   },
 };
 
+// Alt text of the image band. The images are the buttons' accessible names,
+// so they switch language with the rest of the page.
+const altTexts = {
+  en: {
+    'tile8-img': 'Flight Booking Platform: car rental step of the Southwest booking confirmation flow',
+    'tile7-img': 'Self Nomination Portal for AT&T',
+    'tile6-img': 'Future You learning platform for AT&T',
+  },
+  es: {
+    'tile8-img': 'Plataforma de Reservas de Vuelos: paso de alquiler de autos en la confirmación de reserva de Southwest',
+    'tile7-img': 'Portal de Auto-Nominación para AT&T',
+    'tile6-img': 'Future You: plataforma de aprendizaje para AT&T',
+  },
+};
+
 const placeholders = {
   en: {
     'form-name':    'Your name',
@@ -319,7 +334,6 @@ const uiStrings = {
     docTitle:    'Jair Y. Coronado A. · SharePoint Developer',
     docDesc:     'Senior Software Engineer & SharePoint Developer. SPFx, Power Platform, React, TypeScript. 6+ years building Microsoft 365 solutions for enterprise clients.',
     navLabel:    'Primary',
-    projectsShown: (n) => n + (n === 1 ? ' project shown' : ' projects shown'),
     cardCue:     'See the screens',
     themeToggle: 'Dark mode',
     modalClose:  'Close',
@@ -331,7 +345,6 @@ const uiStrings = {
     docTitle:    'Jair Y. Coronado A. · Desarrollador SharePoint',
     docDesc:     'Ingeniero de Software Senior y Desarrollador SharePoint. SPFx, Power Platform, React, TypeScript. Más de 6 años construyendo soluciones Microsoft 365 para clientes enterprise.',
     navLabel:    'Principal',
-    projectsShown: (n) => n + (n === 1 ? ' proyecto visible' : ' proyectos visibles'),
     cardCue:     'Ver pantallas',
     themeToggle: 'Modo oscuro',
     modalClose:  'Cerrar',
@@ -492,6 +505,10 @@ document.addEventListener('DOMContentLoaded', function () {
     Object.entries(translations[lang]).forEach(([id, text]) => {
       const el = document.getElementById(id);
       if (el) el.textContent = text;
+    });
+    Object.entries(altTexts[lang]).forEach(([id, text]) => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('alt', text);
     });
     Object.entries(placeholders[lang]).forEach(([id, text]) => {
       const el = document.getElementById(id);

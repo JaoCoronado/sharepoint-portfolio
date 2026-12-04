@@ -20,7 +20,7 @@ test.describe('UI phase 1', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator('#modal')).toBeVisible();
     await expect(page.locator('#modal .modal-title')).toHaveText(title);
-    await expect(page.locator('#modal .modal-desc')).not.toBeEmpty();
+    await expect(page.locator('#modal .modal-desc')).toContainText('micro frontends');
   });
 
   test('Tab stays inside the modal and Escape returns focus to the card', async ({ page }) => {
@@ -65,5 +65,42 @@ test.describe('UI phase 1', () => {
     expect(Math.abs(a.left - b.left)).toBeLessThanOrEqual(1);
     expect(Math.abs(a.top - main.top)).toBeLessThanOrEqual(1);
     expect(Math.abs(b.bottom - main.bottom)).toBeLessThanOrEqual(1);
+  });
+
+  test('case rows are named by their title, not their whole content', async ({ page }) => {
+    const row = page.locator('.case-row').first();
+    await expect(row).toHaveAccessibleName('Flight Booking Platform');
+    await expect(row).toHaveAccessibleDescription(/Southwest Airlines.*micro frontends/);
+  });
+
+  test('image band alt text follows the language', async ({ page }) => {
+    const img = page.locator('#tile7-img');
+    await expect(img).toHaveAttribute('alt', 'Self Nomination Portal for AT&T');
+    await page.click('#languageToggle');
+    await expect(img).toHaveAttribute('alt', 'Portal de Auto-Nominación para AT&T');
+  });
+
+  test('the primary action stays on one line between tablet and laptop widths', async ({ page }) => {
+    for (const width of [769, 800, 840, 1024, 1100]) {
+      await page.setViewportSize({ width, height: 900 });
+      const h = await page.locator('.btn-primary').evaluate((el) => el.getBoundingClientRect().height);
+      expect(h, `pill height at ${width}px`).toBeLessThanOrEqual(48);
+    }
+  });
+});
+
+test.describe('Print', () => {
+  test('the printed page keeps location and prints dark text on white', async ({ page }) => {
+    await page.goto('/');
+    await page.emulateMedia({ media: 'print' });
+    const loc = await page.locator('#hero-location').boundingBox();
+    expect(loc && loc.height).toBeGreaterThan(0);
+    await expect(page.locator('.btn-primary')).toBeHidden();
+    for (const sel of ['.more-title', '.case-title', '.work-title']) {
+      const color = await page.locator(sel).first().evaluate((el) => getComputedStyle(el).color);
+      // A colour transition may still be running, so check "dark", not an exact value.
+      const channels = color.match(/\d+/g).slice(0, 3).map(Number);
+      for (const c of channels) expect(c, `${sel} ${color}`).toBeLessThan(80);
+    }
   });
 });
