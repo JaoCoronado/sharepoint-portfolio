@@ -198,6 +198,9 @@
   --dur-fast:  150ms;
   --dur-base:  250ms;
   --dur-slow:  400ms;
+  /* Something crossing the screen needs time, and an even pace, to be followed. */
+  --dur-travel: 700ms;
+  --ease-travel: cubic-bezier(0.5, 0, 0.2, 1);
 
   /* ── Layers ────────────────────────────────────────────────────── */
   --z-nav:          100;
@@ -1292,7 +1295,7 @@ button:focus-visible {
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
-  animation-duration: var(--dur-base);
+  animation-duration: var(--dur-slow);
 }
 
 /* The snapshots do the animating, so the element's own transitions step aside. */
@@ -1315,16 +1318,23 @@ html[data-vt="step"] .modal-inner {
 ::view-transition-group(project-panel),
 ::view-transition-group(project-title),
 ::view-transition-group(project-media) {
-  animation-duration: var(--dur-slow);
-  animation-timing-function: var(--ease-out);
+  animation-duration: var(--dur-travel);
+  animation-timing-function: var(--ease-travel);
 }
 
 html[data-vt="open"]::view-transition-new(project-panel) {
-  animation: panel-in var(--dur-slow) var(--ease-out) both;
+  animation: panel-in var(--dur-slow) var(--ease-out) var(--dur-base) both;
+}
+
+/* The title sets off alone over the dark veil and turns dark as the panel
+   arrives under it, so it can be read all the way. */
+html[data-vt="open"]::view-transition-old(project-title),
+html[data-vt="open"]::view-transition-new(project-title) {
+  animation-delay: var(--dur-base);
 }
 
 html[data-vt="close"]::view-transition-old(project-panel) {
-  animation: panel-out var(--dur-base) var(--ease-out) both;
+  animation: panel-out var(--dur-slow) var(--ease-out) both;
 }
 
 @keyframes panel-in {
@@ -1353,6 +1363,36 @@ html[data-vt="step"]::view-transition-group(project-panel) {
   height: 100%;
   object-fit: cover;
   object-position: top left;
+  mix-blend-mode: normal;
+}
+
+/* Same picture on both sides: it stays solid and the new one covers it. */
+::view-transition-old(project-media) {
+  animation: none;
+}
+
+/* Set in full: the browser's own animation also adds the two pictures' light
+   together, which washes them out here. */
+::view-transition-new(project-media) {
+  animation: media-in var(--dur-slow) linear both;
+}
+
+@keyframes media-in {
+  from { opacity: 0; }
+}
+
+/* On opening it leaves at the end, so nothing hangs below the panel. */
+html[data-vt="open"]::view-transition-old(project-media) {
+  animation: media-out var(--dur-base) linear calc(var(--dur-travel) - var(--dur-base)) both;
+}
+
+/* Nothing to travel to: a plain fade. */
+html[data-vt]::view-transition-old(project-media):only-child {
+  animation: media-out var(--dur-base) linear both;
+}
+
+@keyframes media-out {
+  to { opacity: 0; }
 }
 
 /* ── Footer ── */

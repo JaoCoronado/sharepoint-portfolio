@@ -423,7 +423,10 @@ function withTransition(kind, update) {
 let sharedEls = [];
 
 function clearShared() {
-  sharedEls.forEach((el) => { el.style.viewTransitionName = ''; });
+  sharedEls.forEach((el) => {
+    el.style.viewTransitionName = '';
+    el.style.clipPath = '';
+  });
   sharedEls = [];
 }
 
@@ -464,11 +467,14 @@ function modalPair() {
   const isTile = modalTrigger.classList.contains('work-tile');
   const el = content.querySelector(isTile ? 'img' : '.modal-title');
   if (!el) return null;
-  // A shared element is not clipped by its scroll container while it moves, so
-  // it only travels when it is fully in view inside the modal.
+  // A moving element is not clipped by its scroll container, so whatever lies
+  // below the panel's edge is cut from the element itself. On most laptops the
+  // first screenshot runs past that edge. Scrolled out of view, it stays put.
   const a = el.getBoundingClientRect();
   const b = content.getBoundingClientRect();
-  if (a.top < b.top - 1 || a.bottom > b.bottom + 1) return null;
+  const hidden = Math.max(0, a.bottom - b.bottom);
+  if (a.top < b.top - 1 || hidden > a.height * 0.7) return null;
+  if (hidden > 0) el.style.clipPath = 'inset(0 0 ' + hidden + 'px 0)';
   return { name: isTile ? 'project-media' : 'project-title', el };
 }
 

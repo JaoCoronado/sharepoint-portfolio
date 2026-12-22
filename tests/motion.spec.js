@@ -62,6 +62,23 @@ test.describe('Motion', () => {
     await expect(tile).toBeFocused();
   });
 
+  for (const height of [600, 660, 768, 1000]) {
+    test(`the screenshot reaches the modal on a ${height}px tall window`, async ({ page }) => {
+      await page.setViewportSize({ width: 1366, height });
+      const tile = page.locator('.work-tile').first();
+      await tile.scrollIntoViewIfNeeded();
+      await tile.click();
+      // The name must have moved to the modal's own picture.
+      await expect.poll(() => page.evaluate(() => {
+        const img = document.querySelector('#modal-content img');
+        return img ? img.style.viewTransitionName : '';
+      })).toBe('project-media');
+      await settled(page);
+      const left = await page.locator('#modal-content img').first().getAttribute('style');
+      expect(left || '').not.toContain('inset');
+    });
+  }
+
   test('the veil is blurred and the page behind does not shift', async ({ page }) => {
     const left = () => page.locator('.nav-logo').evaluate((el) => el.getBoundingClientRect().left);
     const before = await left();
