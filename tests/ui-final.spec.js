@@ -54,7 +54,7 @@ test.describe('UI final pass', () => {
   });
 
   test('skills category titles are h3', async ({ page }) => {
-    await expect(page.locator('h3.skill-cat-title')).toHaveCount(5);
+    await expect(page.locator('h3.skill-cat-title')).toHaveCount(6);
     await expect(page.locator('#skills h4')).toHaveCount(0);
   });
 });
