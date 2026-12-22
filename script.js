@@ -1,56 +1,58 @@
 // ── Modal images map ──
+// w and h are the intrinsic sizes: they reserve the space before each image
+// loads, so the modal never jumps under the reader.
 const projectImages = {
   'project1-images': [
-    'images/project1.1.webp',
-    'images/project1.2.webp',
-    'images/project1.3.webp',
-    'images/project1.4.webp',
+    { src: 'images/project1.1.webp', w: 1360, h: 767 },
+    { src: 'images/project1.2.webp', w: 1354, h: 591 },
+    { src: 'images/project1.3.webp', w: 554, h: 540 },
+    { src: 'images/project1.4.webp', w: 603, h: 637 },
   ],
   'project2-images': [
-    'images/project2.1.webp',
-    'images/project2.2.webp',
-    'images/project2.3.webp',
-    'images/project2.4.webp',
-    'images/project2.5.webp',
+    { src: 'images/project2.1.webp', w: 1322, h: 533 },
+    { src: 'images/project2.2.webp', w: 1312, h: 620 },
+    { src: 'images/project2.3.webp', w: 723, h: 438 },
+    { src: 'images/project2.4.webp', w: 1310, h: 597 },
+    { src: 'images/project2.5.webp', w: 1310, h: 569 },
   ],
   'project3-images': [
-    'images/project3.1.webp',
-    'images/project3.2.webp',
-    'images/project3.3.webp',
-    'images/project3.4.webp',
-    'images/project3.5.webp',
-    'images/project3.6.webp',
-    'images/project3.7.webp',
-    'images/project3.8.webp',
-    'images/project3.9.webp',
+    { src: 'images/project3.1.webp', w: 997, h: 691 },
+    { src: 'images/project3.2.webp', w: 957, h: 681 },
+    { src: 'images/project3.3.webp', w: 1325, h: 506 },
+    { src: 'images/project3.4.webp', w: 1319, h: 597 },
+    { src: 'images/project3.5.webp', w: 1336, h: 525 },
+    { src: 'images/project3.6.webp', w: 863, h: 490 },
+    { src: 'images/project3.7.webp', w: 1266, h: 438 },
+    { src: 'images/project3.8.webp', w: 1290, h: 370 },
+    { src: 'images/project3.9.webp', w: 1175, h: 444 },
   ],
   'project4-images': [
-    'images/project4.1.webp',
-    'images/project4.2.webp',
-    'images/project4.3.webp',
-    'images/project4.4.webp',
-    'images/project4.5.webp',
-    'images/project4.6.webp',
-    'images/project4.7.webp',
-    'images/project4.8.webp',
+    { src: 'images/project4.1.webp', w: 1600, h: 779 },
+    { src: 'images/project4.2.webp', w: 1600, h: 868 },
+    { src: 'images/project4.3.webp', w: 1600, h: 789 },
+    { src: 'images/project4.4.webp', w: 1600, h: 614 },
+    { src: 'images/project4.5.webp', w: 1600, h: 864 },
+    { src: 'images/project4.6.webp', w: 1289, h: 544 },
+    { src: 'images/project4.7.webp', w: 1308, h: 619 },
+    { src: 'images/project4.8.webp', w: 1600, h: 796 },
   ],
   'project5-images': [
-    'images/project5.1.webp',
-    'images/project5.2.webp',
-    'images/project5.3.webp',
+    { src: 'images/project5.1.webp', w: 1600, h: 719 },
+    { src: 'images/project5.2.webp', w: 1600, h: 726 },
+    { src: 'images/project5.3.webp', w: 1600, h: 696 },
   ],
   'project6-images': [
-    'images/project6.1.webp',
+    { src: 'images/project6.1.webp', w: 1359, h: 484 },
   ],
   'project7-images': [
-    'images/project7.1.webp',
-    'images/project7.2.webp',
-    'images/project7.3.webp',
+    { src: 'images/project7.1.webp', w: 653, h: 372 },
+    { src: 'images/project7.2.webp', w: 790, h: 442 },
+    { src: 'images/project7.3.webp', w: 654, h: 371 },
   ],
   'project8-images': [
-    'images/project8.1.webp',
-    'images/project8.2.webp',
-    'images/project8.3.webp',
+    { src: 'images/project8.1.webp', w: 1007, h: 622 },
+    { src: 'images/project8.2.webp', w: 1014, h: 700 },
+    { src: 'images/project8.3.webp', w: 1338, h: 594 },
   ],
 };
 
@@ -339,6 +341,9 @@ const uiStrings = {
     cardCue:     'See the screens',
     themeToggle: 'Dark mode',
     modalClose:  'Close',
+    modalPrev:   (label) => 'Previous project: ' + label,
+    modalNext:   (label) => 'Next project: ' + label,
+    modalCount:  (i, n) => 'Project ' + i + ' of ' + n,
     modalEmpty:  'No additional images available.',
     modalLabel:  (label) => label + ', screenshots',
     imageAlt:    (label, i, n) => label + ', screenshot ' + i + ' of ' + n,
@@ -350,6 +355,9 @@ const uiStrings = {
     cardCue:     'Ver pantallas',
     themeToggle: 'Modo oscuro',
     modalClose:  'Cerrar',
+    modalPrev:   (label) => 'Proyecto anterior: ' + label,
+    modalNext:   (label) => 'Proyecto siguiente: ' + label,
+    modalCount:  (i, n) => 'Proyecto ' + i + ' de ' + n,
     modalEmpty:  'No hay imágenes adicionales disponibles.',
     modalLabel:  (label) => label + ', capturas',
     imageAlt:    (label, i, n) => label + ', captura ' + i + ' de ' + n,
@@ -360,8 +368,105 @@ function currentUi() {
   return uiStrings[document.documentElement.lang === 'es' ? 'es' : 'en'];
 }
 
+// ── View transitions ──
+// One runner for every animated change of state. The browser snapshots the old
+// view, runs `update`, and animates to the new one. Without support, or with
+// reduced motion, `update` just runs and the page behaves as it always did.
+let activeTransition = null;
+
+function canAnimate() {
+  return typeof document.startViewTransition === 'function'
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+// Finish whatever is running, right now. The browser calls `update` a frame
+// late, so a fast second click or key press must not act on the old state.
+function settleTransition() {
+  if (!activeTransition) return;
+  const { run, end, handle } = activeTransition;
+  run();
+  end();
+  handle.skipTransition();
+}
+
+function withTransition(kind, update) {
+  settleTransition();
+  if (!canAnimate()) { update(); return; }
+  let done = false;
+  const run = () => {
+    if (done) return;
+    done = true;
+    update();
+  };
+  const root = document.documentElement;
+  root.dataset.vt = kind;
+  const current = { run, handle: null, end: null };
+  current.end = () => {
+    if (activeTransition !== current) return;
+    activeTransition = null;
+    delete root.dataset.vt;
+    clearShared();
+  };
+  activeTransition = current;
+  current.handle = document.startViewTransition(run);
+  // `ready` rejects when a transition is skipped. That is expected.
+  current.handle.ready.catch(() => {});
+  current.handle.finished.then(current.end, current.end);
+}
+
+// Elements that carry a view-transition-name. A name must be unique on the
+// page, so it moves from the origin to the modal (or back) during `update`.
+let sharedEls = [];
+
+function clearShared() {
+  sharedEls.forEach((el) => { el.style.viewTransitionName = ''; });
+  sharedEls = [];
+}
+
+function share(pair) {
+  clearShared();
+  if (!pair || !pair.el) return;
+  pair.el.style.viewTransitionName = pair.name;
+  sharedEls.push(pair.el);
+}
+
 // ── Global modal (must be window-scoped for inline onclick) ──
 let modalHideTimer = null;
+let modalBase = null;     // 'project8'
+let modalTrigger = null;  // the row or image tile it belongs to
+
+// The list on the page is the single source for the previous / next order.
+function projectOrder() {
+  return Array.from(document.querySelectorAll('.work-list [id^="project"][id$="-title"]'))
+    .map((el) => el.id.replace('-title', ''));
+}
+
+function projectLabel(base) {
+  const el = document.getElementById(base + '-title');
+  return el ? el.textContent.trim() : 'Project';
+}
+
+// What travels between the page and the modal: the picture when it was opened
+// from an image tile, the title when it was opened from the list.
+function originPair() {
+  if (!modalTrigger) return null;
+  if (modalTrigger.classList.contains('work-tile')) return { name: 'project-media', el: modalTrigger };
+  return { name: 'project-title', el: modalTrigger.querySelector('.case-title, .more-name') };
+}
+
+function modalPair() {
+  if (!modalTrigger) return null;
+  const content = document.getElementById('modal-content');
+  const isTile = modalTrigger.classList.contains('work-tile');
+  const el = content.querySelector(isTile ? 'img' : '.modal-title');
+  if (!el) return null;
+  // A shared element is not clipped by its scroll container while it moves, so
+  // it only travels when it is fully in view inside the modal.
+  const a = el.getBoundingClientRect();
+  const b = content.getBoundingClientRect();
+  if (a.top < b.top - 1 || a.bottom > b.bottom + 1) return null;
+  return { name: isTile ? 'project-media' : 'project-title', el };
+}
 
 function setPageInert(on) {
   const modal = document.getElementById('modal');
@@ -372,23 +477,29 @@ function setPageInert(on) {
   });
 }
 
+// Hiding the page scrollbar widens the page. Hand the width back as padding so
+// nothing behind the modal shifts sideways.
+function lockScroll(on) {
+  const gap = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.paddingRight = on && gap > 0 ? gap + 'px' : '';
+  document.body.style.overflow = on ? 'hidden' : '';
+}
+
 // The .open class only drives the fade and lands a frame late, so keyboard
 // handling reads this flag, which is set the moment the modal opens.
 function isModalOpen() {
   return document.getElementById('modal').dataset.open === 'true';
 }
 
-window.openModal = function (projectId) {
+function renderModal(base) {
   const modal = document.getElementById('modal');
   const modalContent = document.getElementById('modal-content');
   const ui = currentUi();
-  clearTimeout(modalHideTimer);
-  if (!isModalOpen()) window._modalLastFocused = document.activeElement;
-  modalContent.textContent = '';
-  const base = projectId.replace('-images', '');
-  const titleEl = document.getElementById(base + '-title');
+  const label = projectLabel(base);
   const descText = (modalDescs[document.documentElement.lang] || modalDescs.en)[base + '-desc'];
-  const label = titleEl ? titleEl.textContent.trim() : 'Project';
+  modalBase = base;
+  modalContent.textContent = '';
+  modalContent.scrollTop = 0;
 
   const heading = document.createElement('h3');
   heading.className = 'modal-title';
@@ -401,14 +512,18 @@ window.openModal = function (projectId) {
     modalContent.appendChild(desc);
   }
 
-  const images = projectImages[projectId];
+  const images = projectImages[base + '-images'];
   if (images && images.length > 0) {
-    images.forEach((src, i) => {
+    images.forEach((image, i) => {
       const img = document.createElement('img');
-      img.src = src;
+      // The first image is part of the animation, so it must be painted in
+      // the snapshot. The rest load as the reader reaches them.
+      img.loading = i === 0 ? 'eager' : 'lazy';
+      img.decoding = i === 0 ? 'sync' : 'async';
+      img.width = image.w;
+      img.height = image.h;
       img.alt = ui.imageAlt(label, i + 1, images.length);
-      img.loading = 'lazy';
-      img.decoding = 'async';
+      img.src = image.src;
       modalContent.appendChild(img);
     });
   } else {
@@ -418,34 +533,88 @@ window.openModal = function (projectId) {
     modalContent.appendChild(empty);
   }
   modal.setAttribute('aria-label', ui.modalLabel(label));
-  modal.style.display = 'block';
-  modal.dataset.open = 'true';
-  document.body.style.overflow = 'hidden';
-  setPageInert(true);
-  requestAnimationFrame(() => modal.classList.add('open'));
-  const closeBtn = modal.querySelector('.close');
-  if (closeBtn) {
-    closeBtn.setAttribute('aria-label', ui.modalClose);
-    closeBtn.focus();
-  }
+
+  const order = projectOrder();
+  const at = order.indexOf(base);
+  const prev = order[(at - 1 + order.length) % order.length];
+  const next = order[(at + 1) % order.length];
+  document.getElementById('modal-count').textContent = ui.modalCount(at + 1, order.length);
+  modal.querySelector('.modal-prev').setAttribute('aria-label', ui.modalPrev(projectLabel(prev)));
+  modal.querySelector('.modal-next').setAttribute('aria-label', ui.modalNext(projectLabel(next)));
+  modal.querySelector('.close').setAttribute('aria-label', ui.modalClose);
+  // Fetch the neighbours' first image so the crossfade has something to show.
+  [prev, next].forEach((id) => {
+    const first = (projectImages[id + '-images'] || [])[0];
+    if (first) new Image().src = first.src;
+  });
+}
+
+window.openModal = function (projectId, trigger) {
+  settleTransition();
+  const modal = document.getElementById('modal');
+  const base = projectId.replace('-images', '');
+  clearTimeout(modalHideTimer);
+  modalTrigger = trigger || document.activeElement.closest('.work-tile, .case-row, .more-row');
+  const animated = canAnimate();
+  if (animated) share(originPair());
+  withTransition('open', () => {
+    lockScroll(true);
+    modal.style.display = 'block';
+    modal.dataset.open = 'true';
+    renderModal(base);
+    setPageInert(true);
+    if (animated) {
+      modal.classList.add('open');
+      share(modalPair());
+    } else {
+      requestAnimationFrame(() => { if (isModalOpen()) modal.classList.add('open'); });
+    }
+    modal.querySelector('.close').focus({ preventScroll: true });
+  });
+};
+
+// Previous / next without going back to the list. The ends wrap around.
+window.stepModal = function (delta) {
+  settleTransition();
+  if (!isModalOpen()) return;
+  const order = projectOrder();
+  const base = order[(order.indexOf(modalBase) + delta + order.length) % order.length];
+  withTransition('step', () => {
+    renderModal(base);
+    // Closing returns to the project on screen, not to the one first opened.
+    modalTrigger = document.getElementById(base + '-title').closest('button');
+  });
 };
 
 window.closeModal = function () {
+  settleTransition();
   const modal = document.getElementById('modal');
   if (!isModalOpen()) return;
-  modal.dataset.open = 'false';
-  modal.classList.remove('open');
-  document.body.style.overflow = '';
-  setPageInert(false);
-  clearTimeout(modalHideTimer);
-  modalHideTimer = setTimeout(() => { modal.style.display = 'none'; }, 200);
-  const last = window._modalLastFocused;
-  if (last && last.focus) last.focus();
-  window._modalLastFocused = null;
+  const animated = canAnimate();
+  if (animated) share(modalPair());
+  withTransition('close', () => {
+    modal.dataset.open = 'false';
+    modal.classList.remove('open');
+    lockScroll(false);
+    setPageInert(false);
+    clearTimeout(modalHideTimer);
+    if (animated) modal.style.display = 'none';
+    else modalHideTimer = setTimeout(() => { modal.style.display = 'none'; }, 200);
+    const back = modalTrigger;
+    if (back) {
+      back.focus({ preventScroll: true });
+      // Only moves the page when the row is off screen, after previous / next.
+      back.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+    // The name goes back only if something left the modal with it.
+    if (animated && sharedEls.length) share(originPair());
+    modalTrigger = null;
+  });
 };
 
 // Keep Tab / Shift+Tab inside the open modal.
 function trapModalFocus(e) {
+  settleTransition();
   const modal = document.getElementById('modal');
   if (!isModalOpen()) return;
   const focusable = Array.from(modal.querySelectorAll(
@@ -477,9 +646,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   themeToggle.setAttribute('aria-pressed', String(saved === 'dark'));
   themeToggle.addEventListener('click', function () {
-    const isDark = document.body.classList.toggle('dark');
-    themeToggle.setAttribute('aria-pressed', String(isDark));
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    withTransition('theme', function () {
+      const isDark = document.body.classList.toggle('dark');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
   });
 
   // ── Language toggle ──
@@ -531,7 +702,7 @@ document.addEventListener('DOMContentLoaded', function () {
   languageToggle.addEventListener('click', function () {
     currentLang = currentLang === 'en' ? 'es' : 'en';
     localStorage.setItem('lang', currentLang);
-    applyLanguage(currentLang);
+    withTransition('lang', () => applyLanguage(currentLang));
   });
 
   // ── Scroll spy: highlight active nav link ──
@@ -602,8 +773,9 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   document.addEventListener('keydown', function (e) {
-    const modalOpen = isModalOpen();
-    if (e.key === 'Escape' && modalOpen) window.closeModal();
+    if (e.key === 'Escape') window.closeModal();
+    else if (e.key === 'ArrowLeft' && isModalOpen()) window.stepModal(-1);
+    else if (e.key === 'ArrowRight' && isModalOpen()) window.stepModal(1);
     else if (e.key === 'Tab') trapModalFocus(e);
   });
 

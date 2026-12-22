@@ -28,10 +28,15 @@ test.describe('UI phase 1', () => {
     await card.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('#modal .close')).toBeFocused();
-    await page.keyboard.press('Tab');
-    await expect(page.locator('#modal .close')).toBeFocused();
-    await page.keyboard.press('Shift+Tab');
-    await expect(page.locator('#modal .close')).toBeFocused();
+    // Close, screenshots, then around to previous, next and close again.
+    for (const stop of ['.modal-content', '.modal-prev', '.modal-next', '.close']) {
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#modal ' + stop)).toBeFocused();
+    }
+    for (const stop of ['.modal-next', '.modal-prev', '.modal-content', '.close']) {
+      await page.keyboard.press('Shift+Tab');
+      await expect(page.locator('#modal ' + stop)).toBeFocused();
+    }
     const insideModal = await page.evaluate(() => document.getElementById('modal').contains(document.activeElement));
     expect(insideModal).toBe(true);
     await page.keyboard.press('Escape');

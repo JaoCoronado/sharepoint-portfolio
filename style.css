@@ -101,6 +101,9 @@
   --accent-band:     #51AEB2;
   --band-line:       rgba(255,255,255,0.22);
   --band-line-soft:  rgba(255,255,255,0.14);
+  /* Veil behind the project modal; it is blurred, so it can stay lighter. */
+  --veil:            rgba(8,12,26,0.68);
+  --veil-blur:       10px;
 
   /* ── Elevation ─────────────────────────────────────────────────── */
   --shadow-1: 0 1px 2px rgba(24,24,27,0.06);
@@ -902,6 +905,7 @@ button:focus-visible {
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: opacity var(--dur-base);
 }
 
 .case-row {
@@ -925,7 +929,7 @@ button:focus-visible {
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
   color: var(--on-dark);
-  transition: color var(--dur-fast);
+  transition: color var(--dur-fast), transform var(--dur-base) var(--ease-out);
 }
 
 .case-desc {
@@ -953,7 +957,11 @@ button:focus-visible {
 @media (hover: hover) and (pointer: fine) {
   .case-row:hover .case-title,
   .more-row:hover .more-name { color: var(--accent-band); }
-  .case-row:hover .card-cue-arrow { transform: translateX(4px); }
+  .case-row:hover .case-title,
+  .more-row:hover .more-name { transform: translateX(6px); }
+  .case-row:hover .card-cue-arrow { transform: translateX(6px); }
+  /* The other rows step back a little; they stay readable to compare. */
+  .work-list:has(> button:hover) > button:not(:hover):not(:focus-visible) { opacity: 0.65; }
 }
 
 .more-title {
@@ -985,7 +993,7 @@ button:focus-visible {
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
   color: var(--on-dark);
-  transition: color var(--dur-fast);
+  transition: color var(--dur-fast), transform var(--dur-base) var(--ease-out);
 }
 
 .more-meta {
@@ -1148,8 +1156,10 @@ button:focus-visible {
   top: 0;
   width: 100%;
   height: 100%;
-  overflow: auto;
-  background: rgba(13,13,15,0.88);
+  overflow: hidden;
+  background: var(--veil);
+  -webkit-backdrop-filter: blur(var(--veil-blur));
+  backdrop-filter: blur(var(--veil-blur));
   opacity: 0;
   transition: opacity var(--dur-fast) var(--ease-out);
 }
@@ -1158,16 +1168,18 @@ button:focus-visible {
   opacity: 1;
 }
 
+/* The bar stays put and only .modal-content scrolls. */
 .modal-inner {
-  margin: 5% auto;
-  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  margin: 7vh auto 0;
   background: var(--card-bg);
   border-radius: var(--radius-md);
   width: 85%;
   max-width: var(--measure-modal);
-  max-height: 85vh;
-  overflow-y: auto;
-  text-align: center;
+  max-height: 86vh;
+  overflow: hidden;
+  box-shadow: var(--shadow-3);
   opacity: 0;
   transform: scale(0.96);
   transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
@@ -1178,7 +1190,58 @@ button:focus-visible {
   transform: scale(1);
 }
 
-.modal-inner img {
+.modal-bar {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-6);
+  border-bottom: var(--border-1) solid var(--border);
+}
+
+.modal-count {
+  margin: 0 auto 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.modal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-full);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.modal-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.modal-btn.close { font-size: var(--text-xl); }
+
+.modal-content {
+  min-height: 0;
+  padding: var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal-content:focus-visible {
+  outline: var(--border-2) solid var(--accent);
+  outline-offset: calc(-1 * var(--border-2));
+}
+
+.modal-content img {
   width: 100%;
   height: auto;
   border-radius: var(--radius-sm);
@@ -1186,7 +1249,9 @@ button:focus-visible {
   display: block;
 }
 
+/* As wide as its text, so it keeps its proportions while it travels. */
 .modal-title {
+  width: fit-content;
   margin: 0 0 var(--space-2);
   font-family: var(--font-display);
   font-size: var(--text-lg);
@@ -1210,21 +1275,85 @@ button:focus-visible {
   color: var(--text-muted);
 }
 
-.close {
-  position: fixed;
-  top: var(--space-5);
-  right: var(--space-8);
-  background: none;
-  border: none;
-  color: var(--on-dark);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-bold);
-  cursor: pointer;
-  line-height: 1;
-  z-index: var(--z-modal-close);
+/* Rows reached after previous / next must clear the sticky nav. */
+.work-tile,
+.case-row,
+.more-row {
+  scroll-margin: calc(var(--space-16) + var(--space-4)) 0 var(--space-4);
 }
 
-.close:hover { color: var(--on-dark-2); }
+/* ── View transitions ──
+   data-vt on <html> names the running change: open, close, step, theme, lang.
+   script.js never starts one when the visitor prefers reduced motion. */
+::view-transition {
+  pointer-events: none;  /* the page stays clickable while it animates */
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--dur-base);
+}
+
+/* The snapshots do the animating, so the element's own transitions step aside. */
+html[data-vt="theme"] *,
+html[data-vt="theme"] *::before,
+html[data-vt="theme"] *::after,
+html[data-vt="open"] .modal,
+html[data-vt="open"] .modal-inner,
+html[data-vt="close"] .modal,
+html[data-vt="close"] .modal-inner {
+  transition: none !important;
+}
+
+html[data-vt="open"] .modal-inner,
+html[data-vt="close"] .modal-inner,
+html[data-vt="step"] .modal-inner {
+  view-transition-name: project-panel;
+}
+
+::view-transition-group(project-panel),
+::view-transition-group(project-title),
+::view-transition-group(project-media) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
+}
+
+html[data-vt="open"]::view-transition-new(project-panel) {
+  animation: panel-in var(--dur-slow) var(--ease-out) both;
+}
+
+html[data-vt="close"]::view-transition-old(project-panel) {
+  animation: panel-out var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes panel-out {
+  to { opacity: 0; transform: scale(0.96); }
+}
+
+/* Whatever travels stays above the panel, in both directions. */
+::view-transition-group(project-title),
+::view-transition-group(project-media) {
+  z-index: 1;
+}
+
+/* Both projects keep their own proportions while the panel changes height. */
+html[data-vt="step"]::view-transition-group(project-panel) {
+  overflow: clip;
+  border-radius: var(--radius-md);
+}
+
+/* The tile crops its screenshot from the top left; the modal shows it whole. */
+::view-transition-old(project-media),
+::view-transition-new(project-media) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
 
 /* ── Footer ── */
 footer {
