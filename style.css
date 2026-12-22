@@ -1472,6 +1472,9 @@ footer {
 
 /* ── Print / PDF resume ── */
 @media print {
+  /* Print the final colours, never a frame halfway through a transition. */
+  *, *::before, *::after { transition: none !important; }
+
   @page { margin: 1.5cm 2cm; }
 
   .main-nav,
