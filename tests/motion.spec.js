@@ -85,6 +85,14 @@ test.describe('Motion', () => {
     await expect(title).toHaveText(order[7]);
   });
 
+  test('an arrow pressed right after opening is not lost', async ({ page }) => {
+    await page.evaluate(() => {
+      document.querySelector('.case-row').click();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    });
+    await expect(page.locator('#modal-count')).toHaveText('Project 2 of 8');
+  });
+
   test('closing after next returns to the project on screen', async ({ page }) => {
     await page.locator('.case-row').first().click();
     for (let i = 0; i < 7; i++) await page.keyboard.press('ArrowRight');

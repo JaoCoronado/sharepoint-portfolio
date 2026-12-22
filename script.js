@@ -141,14 +141,15 @@ const translations = {
     'hero-location':       'Bogotá, Colombia (UTC-5) · English B2',
     'exp1-client':         'Client: AT&T',
     'exp3-client':         'Client: P10 Holdings',
+    'exp2-client':         'Clients include Claro',
     'card-client-p6':      'AT&T · Omnicom',
     'card-client-p7':      'AT&T · Omnicom',
     'card-client-p8':      'Southwest Airlines · Omnicom',
-    'card-client-p4':      'Independent',
+    'card-client-p4':      'Claro · Global Hitss',
     'card-client-p5':      'P10 Holdings · SIIMPL',
-    'card-client-p1':      'Independent',
-    'card-client-p2':      'Independent',
-    'card-client-p3':      'Independent',
+    'card-client-p1':      'Claro · Global Hitss',
+    'card-client-p2':      'Claro · Global Hitss',
+    'card-client-p3':      'Claro · Global Hitss',
     'hero-lead':           'Jair Coronado builds web applications and Microsoft 365 solutions for ',
     'hero-lead-em':        'enterprise teams.',
     'hero-availability':   'Open to remote roles on US hours or relocation',
@@ -245,14 +246,15 @@ const translations = {
     'hero-location':       'Bogotá, Colombia (UTC-5) · Inglés B2',
     'exp1-client':         'Cliente: AT&T',
     'exp3-client':         'Cliente: P10 Holdings',
+    'exp2-client':         'Clientes como Claro',
     'card-client-p6':      'AT&T · Omnicom',
     'card-client-p7':      'AT&T · Omnicom',
     'card-client-p8':      'Southwest Airlines · Omnicom',
-    'card-client-p4':      'Independiente',
+    'card-client-p4':      'Claro · Global Hitss',
     'card-client-p5':      'P10 Holdings · SIIMPL',
-    'card-client-p1':      'Independiente',
-    'card-client-p2':      'Independiente',
-    'card-client-p3':      'Independiente',
+    'card-client-p1':      'Claro · Global Hitss',
+    'card-client-p2':      'Claro · Global Hitss',
+    'card-client-p3':      'Claro · Global Hitss',
     'hero-lead':           'Jair Coronado construye aplicaciones web y soluciones de Microsoft 365 para ',
     'hero-lead-em':        'grandes empresas.',
     'hero-availability':   'Abierto a trabajo remoto en horario de EE. UU. o reubicación',
@@ -491,6 +493,11 @@ function lockScroll(on) {
 // handling reads this flag, which is set the moment the modal opens.
 function isModalOpen() {
   return document.getElementById('modal').dataset.open === 'true';
+}
+
+// Open, or about to be: the opening animation sets the flag a frame late.
+function modalActive() {
+  return isModalOpen() || document.documentElement.dataset.vt === 'open';
 }
 
 function renderModal(base) {
@@ -776,8 +783,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') window.closeModal();
-    else if (e.key === 'ArrowLeft' && isModalOpen()) window.stepModal(-1);
-    else if (e.key === 'ArrowRight' && isModalOpen()) window.stepModal(1);
+    // stepModal finishes a pending open first and ignores a closed modal.
+    else if (e.key === 'ArrowLeft' && modalActive()) window.stepModal(-1);
+    else if (e.key === 'ArrowRight' && modalActive()) window.stepModal(1);
     else if (e.key === 'Tab') trapModalFocus(e);
   });
 
