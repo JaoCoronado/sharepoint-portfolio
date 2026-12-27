@@ -301,17 +301,17 @@ test.describe('theming', () => {
     await page.goto('/');
     for (const dark of [false, true]) {
       await page.evaluate((d) => document.body.classList.toggle('dark', d), dark);
-      // Reduced motion still leaves a 0.01ms colour transition; let it settle.
-      await page.waitForTimeout(50);
-      const [color, token] = await page.locator('.hero-em').first().evaluate((el) => {
+      // Reduced motion still leaves a 0.01ms colour transition, and a busy
+      // machine may take a while to paint it: wait for the match, not a time.
+      await expect.poll(() => page.locator('.hero-em').first().evaluate((el) => {
         const probe = document.createElement('span');
         probe.style.color = 'var(--accent-text)';
+        probe.style.transition = 'none';
         el.appendChild(probe);
-        const out = [getComputedStyle(el).color, getComputedStyle(probe).color];
+        const same = getComputedStyle(el).color === getComputedStyle(probe).color;
         probe.remove();
-        return out;
-      });
-      expect(color, `hero accent in ${dark ? 'dark' : 'light'}`).toBe(token);
+        return same;
+      }), `hero accent in ${dark ? 'dark' : 'light'}`).toBe(true);
     }
   });
 
