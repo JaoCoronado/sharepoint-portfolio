@@ -323,13 +323,11 @@ const placeholders = {
 const messages = {
   en: {
     sending: 'Sending…',
-    submit:  'Send Message',
     success: 'Message sent! I’ll get back to you soon.',
     error:   'Something went wrong. Please email me directly.',
   },
   es: {
     sending: 'Enviando…',
-    submit:  'Enviar Mensaje',
     success: 'Mensaje enviado. Te responderé pronto.',
     error:   'Algo salió mal. Escríbeme directamente por correo.',
   },
@@ -751,34 +749,42 @@ document.addEventListener('DOMContentLoaded', function () {
   // ── Contact form (Formspree AJAX) ──
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     contactForm.addEventListener('submit', async function (e) {
       e.preventDefault();
-      const btn    = document.getElementById('form-submit');
+      const btn    = document.getElementById('sendButton');
       const status = document.getElementById('formStatus');
+      if (btn.getAttribute('aria-busy') === 'true') return;
       const t = messages[currentLang] || messages.en;
-      btn.disabled = true;
-      btn.textContent = t.sending;
+      btn.setAttribute('aria-busy', 'true');
       status.className = 'form-status';
-      status.textContent = '';
+      status.textContent = t.sending;
+      // A quick reply skips the spinner; once shown it stays long enough to read.
+      let shownAt = null;
+      const reveal = setTimeout(() => {
+        btn.dataset.state = 'loading';
+        shownAt = performance.now();
+      }, 300);
+      let ok = false;
       try {
         const res = await fetch(contactForm.action, {
           method: 'POST',
           body: new FormData(contactForm),
           headers: { 'Accept': 'application/json' },
         });
-        if (res.ok) {
-          status.className = 'form-status success';
-          status.textContent = t.success;
-          contactForm.reset();
-        } else {
-          throw new Error('server');
-        }
-      } catch {
-        status.className = 'form-status error';
-        status.textContent = t.error;
+        ok = res.ok;
+      } catch { /* offline or blocked: reported below */ }
+      clearTimeout(reveal);
+      if (shownAt !== null) await sleep(Math.max(0, 500 - (performance.now() - shownAt)));
+      status.className = 'form-status ' + (ok ? 'success' : 'error');
+      status.textContent = ok ? t.success : t.error;
+      if (ok) {
+        contactForm.reset();
+        btn.dataset.state = 'done';
+        await sleep(1100);
       }
-      btn.disabled = false;
-      btn.textContent = t.submit;
+      btn.dataset.state = 'idle';
+      btn.removeAttribute('aria-busy');
     });
   }
 

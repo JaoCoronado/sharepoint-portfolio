@@ -201,6 +201,10 @@
   /* Something crossing the screen needs time, and an even pace, to be followed. */
   --dur-travel: 700ms;
   --ease-travel: cubic-bezier(0.5, 0, 0.2, 1);
+  /* Closing gets out of the way: quicker than opening, still followable. */
+  --dur-return: 450ms;
+  /* A press dips at once and lets go a little slower (--dur-fast). */
+  --dur-press:  80ms;
 
   /* ── Layers ────────────────────────────────────────────────────── */
   --z-nav:          100;
@@ -367,7 +371,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color var(--dur-fast), background var(--dur-fast);
+  transition: border-color var(--dur-fast), background var(--dur-fast),
+              transform var(--dur-fast) var(--ease-out);
   color: var(--text);
 }
 
@@ -521,6 +526,13 @@ body.dark .theme-btn .icon-sun  { display: block; }
 .theme-btn:active,
 .work-tile:active {
   transform: scale(0.97);
+  transition-duration: var(--dur-press);
+}
+
+/* Icon-only buttons are smaller, so they dip a little deeper. */
+.modal-btn:active {
+  transform: scale(0.95);
+  transition-duration: var(--dur-press);
 }
 
 a:focus-visible,
@@ -604,7 +616,8 @@ button:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: var(--border-1);
   text-underline-offset: 4px;
-  transition: color var(--dur-fast), text-decoration-thickness var(--dur-fast);
+  transition: color var(--dur-fast), text-decoration-thickness var(--dur-fast),
+              transform var(--dur-fast) var(--ease-out);
 }
 
 .btn-cv:hover {
@@ -1222,7 +1235,8 @@ button:focus-visible {
   font-size: var(--text-lg);
   line-height: 1;
   cursor: pointer;
-  transition: background var(--dur-fast), color var(--dur-fast);
+  transition: background var(--dur-fast), color var(--dur-fast),
+              transform var(--dur-fast) var(--ease-out);
 }
 
 .modal-btn:hover {
@@ -1334,7 +1348,19 @@ html[data-vt="open"]::view-transition-new(project-title) {
 }
 
 html[data-vt="close"]::view-transition-old(project-panel) {
-  animation: panel-out var(--dur-slow) var(--ease-out) both;
+  animation: panel-out var(--dur-fast) var(--ease-out) both;
+}
+
+html[data-vt="close"]::view-transition-group(project-title),
+html[data-vt="close"]::view-transition-group(project-media) {
+  animation-duration: var(--dur-return);
+}
+
+html[data-vt="close"]::view-transition-old(root),
+html[data-vt="close"]::view-transition-new(root),
+html[data-vt="close"]::view-transition-old(project-title),
+html[data-vt="close"]::view-transition-new(project-title) {
+  animation-duration: var(--dur-base);
 }
 
 @keyframes panel-in {
@@ -1493,16 +1519,50 @@ footer {
   color: var(--accent-on);
 }
 
-.btn-send:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
+/* Label, spinner and check swap in place, so the button never changes width.
+   Adapted from the "Button loading" recipe, transitions.dev. */
+.btn-send { position: relative; }
+.btn-send[aria-busy="true"] { cursor: progress; }
+
+.btn-send-label,
+.btn-send-icon {
+  display: inline-block;
+  transition: opacity 200ms ease-in-out, scale 200ms ease-in-out, filter 200ms ease-in-out;
+}
+
+.btn-send-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.btn-send[data-state="loading"] .btn-send-label,
+.btn-send[data-state="done"] .btn-send-label,
+.btn-send:not([data-state="loading"]) .btn-send-spin,
+.btn-send:not([data-state="done"]) .btn-send-done {
+  opacity: 0;
+  scale: 0.6;
+  filter: blur(2px);
+}
+
+.btn-send-spin svg { animation: send-spin 700ms linear infinite; }
+@keyframes send-spin { to { rotate: 360deg; } }
+
+/* The spin is the status itself, so it stays; the scale and blur go. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-send .btn-send-label,
+  .btn-send .btn-send-icon { scale: none; filter: none; }
+  .btn-send-spin svg {
+    animation-duration: 700ms !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 
 .form-status {
   margin-top: var(--space-3);
   font-size: var(--text-sm);
-  text-align: center;
+  text-align: left;
   min-height: 1.4em;
   color: var(--text-muted);
 }
