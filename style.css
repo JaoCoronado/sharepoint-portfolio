@@ -1206,6 +1206,12 @@ button:focus-visible {
   transform: scale(1);
 }
 
+/* Closing gets out of the way: quicker than the open, and done before
+   script.js hides the modal. */
+.modal:not(.open) .modal-inner {
+  transition-duration: var(--dur-fast);
+}
+
 .modal-bar {
   display: flex;
   align-items: center;
@@ -1334,6 +1340,12 @@ html[data-vt="step"] .modal-inner {
 ::view-transition-group(project-media) {
   animation-duration: var(--dur-travel);
   animation-timing-function: var(--ease-travel);
+}
+
+/* Previous / next only resizes the panel in place: nothing crosses the screen. */
+html[data-vt="step"]::view-transition-group(project-panel) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
 }
 
 html[data-vt="open"]::view-transition-new(project-panel) {
@@ -1527,7 +1539,8 @@ footer {
 .btn-send-label,
 .btn-send-icon {
   display: inline-block;
-  transition: opacity 200ms ease-in-out, scale 200ms ease-in-out, filter 200ms ease-in-out;
+  transition: opacity var(--dur-base) ease-in-out, scale var(--dur-base) ease-in-out,
+              filter var(--dur-base) ease-in-out;
 }
 
 .btn-send-icon {
