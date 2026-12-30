@@ -42,30 +42,44 @@ const projectImages = {
     { src: 'images/project5.3.webp', w: 1600, h: 696 },
   ],
   'project6-images': [
-    { src: 'images/project6.1.webp', w: 1359, h: 484 },
+    { src: 'images/project6.1.webp', w: 1359, h: 484, alt: {
+    en: 'Future You home page with a personal greeting, program banner and links to training and profile',
+    es: 'Inicio de Future You con saludo personal, banner del programa y enlaces a formación y perfil' } },
   ],
   'project7-images': [
-    { src: 'images/project7.1.webp', w: 653, h: 372 },
-    { src: 'images/project7.2.webp', w: 790, h: 442 },
-    { src: 'images/project7.3.webp', w: 654, h: 371 },
+    { src: 'images/project7.1.webp', w: 653, h: 372, alt: {
+    en: 'Nomination status page with four completed stages, from submission to final selection',
+    es: 'Estado de la nominación con cuatro etapas completadas, desde el envío hasta la selección final' } },
+    { src: 'images/project7.2.webp', w: 790, h: 442, alt: {
+    en: 'Review dashboard with filters, nomination totals and a table with personal data blurred',
+    es: 'Panel de revisión con filtros, totales de nominaciones y una tabla con datos personales difuminados' } },
+    { src: 'images/project7.3.webp', w: 654, h: 371, alt: {
+    en: 'First step of the nomination form, where employees choose a development program',
+    es: 'Primer paso del formulario de nominación, donde se elige un programa de desarrollo' } },
   ],
   'project8-images': [
-    { src: 'images/project8.1.webp', w: 1007, h: 622 },
-    { src: 'images/project8.2.webp', w: 1014, h: 700 },
-    { src: 'images/project8.3.webp', w: 1338, h: 594 },
+    { src: 'images/project8.1.webp', w: 1007, h: 622, alt: {
+    en: 'Car rental offers from Hertz and Thrifty with prices and points',
+    es: 'Ofertas de alquiler de autos de Hertz y Thrifty con precios y puntos' } },
+    { src: 'images/project8.2.webp', w: 1014, h: 700, alt: {
+    en: 'Car rental search form with location, dates, driver age and brand',
+    es: 'Formulario de búsqueda de autos con lugar, fechas, edad del conductor y marca' } },
+    { src: 'images/project8.3.webp', w: 1338, h: 594, alt: {
+    en: 'Southwest home page with the flight search form',
+    es: 'Página de inicio de Southwest con el buscador de vuelos' } },
   ],
 };
 
 // ── Translations ──
 const translations = {
   en: {
-    'hero-tagline':        'Senior Software Engineer at Omnicom. 6+ years building web applications and Microsoft 365 solutions for clients like AT&T and Southwest Airlines, with AI-assisted development in the daily workflow.',
+    'hero-tagline':        'Senior Software Engineer at Omnicom. 6+ years building web applications, with deep expertise in SharePoint and Microsoft 365, for clients like AT&T and Southwest Airlines. AI-assisted development is part of my daily workflow.',
     'hero-cta-projects':   'View my work',
     'exp-section-title':   'Experience',
     'exp1-role':           'Senior Software Engineer',
     'exp1-period':         'Jul 2025 – May 2026',
     'exp1-type':           'Employee',
-    'exp1-b1':             'Automated self-nomination workflows that handled 10,000+ nominations and interactions across annual cycles (latest: Feb 2026), eliminating manual intervention',
+    'exp1-b1':             'Automated self-nomination workflows that handled 10,000+ interactions (nominations, reviews and selections), replacing manual follow-up with automated notifications, reminders and routing',
     'exp1-b2':             'Resolved critical SharePoint throttling bugs that blocked processing of 1,000+ records in batch operations',
     'exp2-role':           'SharePoint Developer',
     'exp2-period':         'Dec 2021 – Jul 2025',
@@ -160,8 +174,8 @@ const translations = {
     'hero-availability':   'Open to remote roles on US hours or relocation',
     'proof1-figure':       '10+ SharePoint solutions',
     'proof1-label':        'built with SPFx (SharePoint Framework), running in production',
-    'proof2-figure':       '10,000+ nominations',
-    'proof2-label':        'and interactions on workflows I automated at AT&T',
+    'proof2-figure':       '10,000+ interactions',
+    'proof2-label':        'nominations, reviews and selections on workflows I automated at AT&T',
     'proj-section-em':     'work',
     'case8-desc':          'Features on a micro frontends booking platform: third-party integrations in the confirmation flow and stronger visual regression tests in CI.',
     'case7-desc':          'Power Apps app for training program nominations, with open enrollment, supervisor review and HRBP approval.',
@@ -169,13 +183,13 @@ const translations = {
     'more-title':          'More projects',
   },
   es: {
-    'hero-tagline':        'Ingeniero de Software Senior en Omnicom. Más de 6 años desarrollando aplicaciones web y soluciones de Microsoft 365 para clientes como AT&T y Southwest Airlines, con desarrollo asistido por IA en el día a día.',
+    'hero-tagline':        'Ingeniero de Software Senior en Omnicom. Más de 6 años construyendo aplicaciones web, con amplia experiencia en SharePoint y Microsoft 365, para clientes como AT&T y Southwest Airlines. El desarrollo asistido por IA es parte de mi día a día.',
     'hero-cta-projects':   'Ver mi trabajo',
     'exp-section-title':   'Experiencia',
     'exp1-role':           'Ingeniero de Software Senior',
     'exp1-period':         'Jul 2025 – May 2026',
     'exp1-type':           'Empleado',
-    'exp1-b1':             'Automaticé flujos de auto-nominación que gestionaron más de 10.000 nominaciones e interacciones en ciclos anuales (el último en feb 2026), sin intervención manual',
+    'exp1-b1':             'Automaticé flujos de auto-nominación que gestionaron más de 10.000 interacciones (nominaciones, revisiones y selecciones), reemplazando el seguimiento manual con notificaciones, recordatorios y asignación automáticos',
     'exp1-b2':             'Resolví bugs críticos de throttling en SharePoint que bloqueaban el procesamiento de más de 1,000 registros en operaciones batch',
     'exp2-role':           'Desarrollador SharePoint',
     'exp2-period':         'Dic 2021 – Jul 2025',
@@ -270,8 +284,8 @@ const translations = {
     'hero-availability':   'Abierto a trabajo remoto en horario de EE. UU. o reubicación',
     'proof1-figure':       'Más de 10 soluciones SharePoint',
     'proof1-label':        'hechas con SPFx (SharePoint Framework), en producción',
-    'proof2-figure':       '10.000+ nominaciones',
-    'proof2-label':        'e interacciones en flujos que automaticé en AT&T',
+    'proof2-figure':       '10.000+ interacciones',
+    'proof2-label':        'nominaciones, revisiones y selecciones en flujos que automaticé en AT&T',
     'proj-section-em':     'destacado',
     'case8-desc':          'Funcionalidades en una plataforma de reservas con micro frontends: integraciones de terceros en el flujo de confirmación y pruebas de regresión visual más sólidas en CI.',
     'case7-desc':          'App en Power Apps para nominaciones a programas de formación, con inscripción abierta, revisión del supervisor y aprobación de HRBP.',
@@ -288,7 +302,7 @@ const modalDescs = {
     'project3-desc': 'Created a ticketing system for pricing offers and product management, integrated with Power Automate for approvals and Excel exports.',
     'project4-desc': 'Migrated a legacy intranet to SharePoint using SPFx, React, and TypeScript, enabling role-based content management and scalable deployment.',
     'project5-desc': 'Created an intranet portal for P10 Holdings with real-time stock ticker and SharePoint-based content management.',
-    'project6-desc': 'Developed an SPFx platform for AT&T enabling personalized learning paths, career growth tracking, and talent retention tools to help collaborators grow within the company.',
+    'project6-desc': 'Developed an SPFx platform for AT&T enabling personalized learning paths, career growth tracking, and talent retention tools to help collaborators grow within the company. Built with SPFx and Power Automate, across separate development/QA and production environments. The screenshot shows the development site.',
     'project8-desc': 'Built features for a flight booking platform on a micro frontends architecture, integrating third-party components into the confirmation flow and strengthening visual regression testing in CI. Worked with React and TypeScript, using Kiro and Claude Code to analyze and implement tickets.',
     'project7-desc': 'Built a Power Apps solution to track self-nomination workflows for training courses — covering open access enrollment, supervisor review, and HRBP approval stages.',
   },
@@ -298,7 +312,7 @@ const modalDescs = {
     'project3-desc': 'Creé un sistema de gestión de solicitudes y ofertas de precios integrado con Power Automate para aprobaciones y exportaciones a Excel.',
     'project4-desc': 'Migré una intranet heredada a SharePoint con SPFx, React y TypeScript, habilitando gestión de contenido por roles y despliegue escalable.',
     'project5-desc': 'Creé un portal intranet para P10 Holdings con ticker bursátil en tiempo real y gestión de contenido basada en SharePoint.',
-    'project6-desc': 'Desarrollé una plataforma SPFx para AT&T con rutas de aprendizaje personalizadas, seguimiento de crecimiento profesional y herramientas de retención de talento.',
+    'project6-desc': 'Desarrollé una plataforma SPFx para AT&T con rutas de aprendizaje personalizadas, seguimiento de crecimiento profesional y herramientas de retención de talento. Construida con SPFx y Power Automate, en ambientes separados de desarrollo/QA y producción. La captura muestra el sitio de desarrollo.',
     'project8-desc': 'Desarrollé funcionalidades para una plataforma de reservas de vuelos con arquitectura de micro frontends, integrando componentes de terceros en el flujo de confirmación y fortaleciendo las pruebas de regresión visual en CI. Trabajé con React y TypeScript, apoyado en Kiro y Claude Code para el análisis y la implementación de tickets.',
     'project7-desc': 'Desarrollé una solución en Power Apps para gestionar nominaciones a cursos de formación, incluyendo acceso abierto, revisión de supervisores y aprobación de HRBPs.',
   },
@@ -315,7 +329,7 @@ const modalCases = {
     },
     project7: {
       role:   'Built the Power Apps solution and the automated nomination workflows behind it, from open enrollment to supervisor review and HRBP approval.',
-      result: '10,000+ nominations and interactions handled across annual cycles, the latest in February 2026, with no manual intervention.',
+      result: '10,000+ interactions handled across nominations, reviews and selections, with automated notifications, reminders and routing. The latest cycle closed in April 2026.',
     },
   },
   es: {
@@ -325,7 +339,7 @@ const modalCases = {
     },
     project7: {
       role:   'Desarrollé la solución en Power Apps y los flujos automatizados de nominación que la sostienen, desde la inscripción abierta hasta la revisión del supervisor y la aprobación de HRBP.',
-      result: 'Más de 10.000 nominaciones e interacciones gestionadas en ciclos anuales, la última en febrero de 2026, sin intervención manual.',
+      result: 'Más de 10.000 interacciones entre nominaciones, revisiones y selecciones, con notificaciones, recordatorios y asignación automáticos. El último ciclo cerró en abril de 2026.',
     },
   },
 };
@@ -602,7 +616,8 @@ function renderModal(base) {
       img.decoding = i === 0 ? 'sync' : 'async';
       img.width = image.w;
       img.height = image.h;
-      img.alt = ui.imageAlt(label, i + 1, images.length);
+      img.alt = (image.alt && image.alt[document.documentElement.lang])
+        || ui.imageAlt(label, i + 1, images.length);
       img.src = image.src;
       modalContent.appendChild(img);
       if (i === 0 && caseList) modalContent.appendChild(caseList);
