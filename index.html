@@ -13,7 +13,7 @@
     <meta property="og:image"       content="https://jaocoronado.github.io/sharepoint-portfolio/images/og-cover.jpg" />
     <meta property="og:image:width"  content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt"    content="Jair Coronado, web and Microsoft 365 developer. 10+ SPFx solutions in production, 10,000+ users on automated workflows." />
+    <meta property="og:image:alt"    content="Jair Coronado, web and Microsoft 365 developer. 10+ SPFx solutions in production, 10,000+ nominations and interactions on automated workflows." />
     <meta name="twitter:card"       content="summary_large_image" />
     <meta name="twitter:title"      content="Jair Y. Coronado A. · Software Engineer, SharePoint &amp; Microsoft 365" />
     <meta name="twitter:description" content="Senior Software Engineer with 6+ years building web applications and Microsoft 365 solutions: SPFx, Power Platform, React and TypeScript." />
@@ -35,7 +35,7 @@
     <!-- ── Sticky Nav ── -->
     <nav class="main-nav" id="mainNav" aria-label="Primary">
       <a href="#about" class="nav-logo">Jair Y. Coronado A.</a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#about"      class="nav-link" data-section="about"       id="nav-about">About</a></li>
         <li><a href="#projects"   class="nav-link" data-section="projects"    id="nav-projects">Work</a></li>
         <li><a href="#experience" class="nav-link" data-section="experience"  id="nav-experience">Experience</a></li>
@@ -48,6 +48,10 @@
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
+        <button type="button" id="menuToggle" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
     </nav>
 
@@ -59,8 +63,8 @@
         <div class="hero-meta">
           <p class="hero-tagline" id="hero-tagline">Senior Software Engineer at Omnicom. 6+ years building web applications and Microsoft 365 solutions for clients like AT&amp;T and Southwest Airlines, with AI-assisted development in the daily workflow.</p>
           <ul class="hero-proof">
-            <li><span class="proof-figure" id="proof1-figure">10+ SPFx solutions</span> <span id="proof1-label">running in production</span></li>
-            <li><span class="proof-figure" id="proof2-figure">10,000+ users</span> <span id="proof2-label">on workflows I automated at AT&amp;T</span></li>
+            <li><span class="proof-figure" id="proof1-figure">10+ SharePoint solutions</span> <span id="proof1-label">built with SPFx (SharePoint Framework), running in production</span></li>
+            <li><span class="proof-figure" id="proof2-figure">10,000+ nominations</span> <span id="proof2-label">and interactions on workflows I automated at AT&amp;T</span></li>
           </ul>
           <div class="hero-actions">
             <a href="#projects" class="btn-primary" id="hero-cta-projects-link"><span id="hero-cta-projects">View my work</span>
@@ -143,6 +147,20 @@
               <div class="timeline-engagement">
                 <div class="timeline-engagement-header">
                   <div class="timeline-info">
+                    <h4 class="timeline-engagement-client" id="exp1-cr-client">Internal projects: Credera LATAM</h4>
+                    <span class="timeline-role" id="exp1-cr-role">Senior Software Engineer</span>
+                  </div>
+                  <span class="timeline-period" id="exp1-cr-period">Oct 2026 – Present</span>
+                </div>
+                <p class="timeline-summary" id="exp1-cr-desc">Internal projects for the company, including the Credera LATAM intranet on modern SharePoint Online.</p>
+                <div class="tech-badges">
+                  <span class="badge">SharePoint Online</span>
+                </div>
+              </div>
+
+              <div class="timeline-engagement">
+                <div class="timeline-engagement-header">
+                  <div class="timeline-info">
                     <h4 class="timeline-engagement-client" id="exp1-sw-client">Client: Southwest Airlines</h4>
                     <span class="timeline-role" id="exp1-sw-role">Senior Software Engineer</span>
                   </div>
@@ -181,7 +199,7 @@
                   <span class="timeline-period" id="exp1-period">Jul 2025 – May 2026</span>
                 </div>
               <ul class="timeline-bullets">
-                <li id="exp1-b1">Automated self-nomination workflows for 10,000+ users, eliminating manual intervention in the annual training cycle</li>
+                <li id="exp1-b1">Automated self-nomination workflows that handled 10,000+ nominations and interactions across annual cycles (latest: Feb 2026), eliminating manual intervention</li>
                 <li id="exp1-b2">Resolved critical SharePoint throttling bugs that blocked processing of 1,000+ records in batch operations</li>
                 <li id="exp1-b3">Built integrated solutions connecting SharePoint with Power Automate flows, Outlook, and Azure Functions across enterprise environments</li>
                 <li id="exp1-b4">Worked with React + TypeScript, Azure DevOps, GitHub repos, Veracode security scan pipelines, and Terraform-based infrastructure</li>
@@ -204,7 +222,7 @@
                 <div class="timeline-info">
                   <h3 class="timeline-company">Global Hitss</h3>
                   <span class="timeline-role" id="exp2-role">SharePoint Developer</span>
-                  <span class="timeline-client" id="exp2-client">Clients include Claro</span>
+                  <span class="timeline-client" id="exp2-client">Client: Claro (internal projects)</span>
                 </div>
                 <div class="timeline-meta">
                   <span class="timeline-period" id="exp2-period">Dec 2021 – Jul 2025</span>
@@ -212,9 +230,9 @@
                 </div>
               </div>
               <ul class="timeline-bullets">
-                <li id="exp2-b1">Delivered 9 SPFx solutions in production for enterprise clients across multiple industries</li>
+                <li id="exp2-b1">Delivered 9 SPFx solutions in production for Claro's internal teams</li>
                 <li id="exp2-b2">Led end-to-end development of SharePoint portals, automated workflows, and data management tools</li>
-                <li id="exp2-b3">Designed component architecture and produced user documentation across multiple enterprise client projects</li>
+                <li id="exp2-b3">Designed component architecture and produced user documentation across Claro's internal projects</li>
               </ul>
               <div class="tech-badges">
                 <span class="badge">SPFx</span>
@@ -236,13 +254,14 @@
                   <span class="timeline-client" id="exp3-client">Client: P10 Holdings</span>
                 </div>
                 <div class="timeline-meta">
-                  <span class="timeline-period" id="exp3-period">Feb 2025</span>
+                  <span class="timeline-period" id="exp3-period">Since Feb 2025</span>
                   <span class="timeline-badge badge-freelance" id="exp3-type">Freelance</span>
                 </div>
               </div>
               <ul class="timeline-bullets">
                 <li id="exp3-b1">Built the main intranet portal for P10 Holdings with real-time stock data via Alphavantage API</li>
                 <li id="exp3-b2">Managed portal content through SharePoint lists and libraries, integrating both internal and external data sources</li>
+                <li id="exp3-b3">Launched in February 2025 and kept supporting the portal over the following months</li>
               </ul>
               <div class="tech-badges">
                 <span class="badge">SPFx</span>
@@ -363,7 +382,7 @@
             </div>
           </div>
         </div>
-        <h3 class="certs-title" id="certs-title">Certifications</h3>
+        <h3 class="certs-title" id="certs-title">Certifications &amp; courses</h3>
         <ul class="certs-grid">
             <li class="cert-item">
               <p class="cert-name">AI Fluency: Framework &amp; Foundations</p>

@@ -65,15 +65,15 @@ const translations = {
     'exp1-role':           'Senior Software Engineer',
     'exp1-period':         'Jul 2025 – May 2026',
     'exp1-type':           'Employee',
-    'exp1-b1':             'Automated self-nomination workflows for 10,000+ users, eliminating manual intervention in the annual training cycle',
+    'exp1-b1':             'Automated self-nomination workflows that handled 10,000+ nominations and interactions across annual cycles (latest: Feb 2026), eliminating manual intervention',
     'exp1-b2':             'Resolved critical SharePoint throttling bugs that blocked processing of 1,000+ records in batch operations',
     'exp2-role':           'SharePoint Developer',
     'exp2-period':         'Dec 2021 – Jul 2025',
     'exp2-type':           'Employee',
-    'exp2-b1':             'Delivered 9 SPFx solutions in production for enterprise clients across multiple industries',
+    'exp2-b1':             'Delivered 9 SPFx solutions in production for Claro\'s internal teams',
     'exp2-b2':             'Led end-to-end development of SharePoint portals, automated workflows, and data management tools',
     'exp3-role':           'SharePoint Developer',
-    'exp3-period':         'Feb 2025',
+    'exp3-period':         'Since Feb 2025',
     'exp3-type':           'Freelance',
     'exp3-b1':             'Built the main intranet portal for P10 Holdings with real-time stock data via Alphavantage API',
     'exp4-company':        'Independent Freelance',
@@ -88,6 +88,10 @@ const translations = {
     'exp1-b3':             'Built integrated solutions connecting SharePoint with Power Automate flows, Outlook, and Azure Functions across enterprise environments',
     'exp1-b4':             'Worked with React + TypeScript, Azure DevOps, GitHub repos, Veracode security scan pipelines, and Terraform-based infrastructure',
     'exp1-company-period': 'Jul 2025 – Present',
+    'exp1-cr-client':      'Internal projects: Credera LATAM',
+    'exp1-cr-role':        'Senior Software Engineer',
+    'exp1-cr-period':      'Oct 2026 – Present',
+    'exp1-cr-desc':        'Internal projects for the company, including the Credera LATAM intranet on modern SharePoint Online.',
     'exp1-sw-client':      'Client: Southwest Airlines',
     'exp1-sw-role':        'Senior Software Engineer',
     'exp1-sw-period':      'May 2026 – Oct 2026',
@@ -96,8 +100,9 @@ const translations = {
     'exp1-sw-b2':          'Coordinated and published releases of a shared component library through automated semantic-release pipelines consumed by the booking application',
     'exp1-sw-b3':          'Improved CI reliability by centralizing visual regression mocks in the shared library, reducing maintenance and flaky test failures',
     'exp1-sw-b4':          'Applied AI-assisted workflows with Kiro and Claude Code to analyze tickets and plan implementations, and built a Power Automate flow that routes GitLab MR notifications to Teams for the whole team',
-    'exp2-b3':             'Designed component architecture and produced user documentation across multiple enterprise client projects',
+    'exp2-b3':             'Designed component architecture and produced user documentation across Claro\'s internal projects',
     'exp3-b2':             'Managed portal content through SharePoint lists and libraries, integrating both internal and external data sources',
+    'exp3-b3':             'Launched in February 2025 and kept supporting the portal over the following months',
     'exp4-b2':             'Handled full project delivery: requirements gathering, solution design, negotiation, and frontend development using JS, jQuery, Bootstrap, HTML5, and CSS3',
     'exp5-b2':             'Administered SharePoint Online environments — created and configured sites, lists, and Master Pages while defining technical requirements with clients',
     'proj-section-title':  'Selected ',
@@ -129,7 +134,7 @@ const translations = {
     'nav-projects':        'Work',
     'nav-skills':          'Skills',
     'nav-contact':         'Contact',
-    'certs-title':         'Certifications',
+    'certs-title':         'Certifications & courses',
     'cert3-name':          'Course Claude Code',
     'cert4-name':          'Advanced Full Stack Web Development',
     'cert5-name':          'Power Automate Course',
@@ -141,7 +146,7 @@ const translations = {
     'hero-location':       'Bogotá, Colombia (UTC-5) · English B2',
     'exp1-client':         'Client: AT&T',
     'exp3-client':         'Client: P10 Holdings',
-    'exp2-client':         'Clients include Claro',
+    'exp2-client':         'Client: Claro (internal projects)',
     'card-client-p6':      'AT&T · Omnicom',
     'card-client-p7':      'AT&T · Omnicom',
     'card-client-p8':      'Southwest Airlines · Omnicom',
@@ -153,10 +158,10 @@ const translations = {
     'hero-lead':           'Jair Coronado builds web applications and Microsoft 365 solutions for ',
     'hero-lead-em':        'enterprise teams.',
     'hero-availability':   'Open to remote roles on US hours or relocation',
-    'proof1-figure':       '10+ SPFx solutions',
-    'proof1-label':        'running in production',
-    'proof2-figure':       '10,000+ users',
-    'proof2-label':        'on workflows I automated at AT&T',
+    'proof1-figure':       '10+ SharePoint solutions',
+    'proof1-label':        'built with SPFx (SharePoint Framework), running in production',
+    'proof2-figure':       '10,000+ nominations',
+    'proof2-label':        'and interactions on workflows I automated at AT&T',
     'proj-section-em':     'work',
     'case8-desc':          'Features on a micro frontends booking platform: third-party integrations in the confirmation flow and stronger visual regression tests in CI.',
     'case7-desc':          'Power Apps app for training program nominations, with open enrollment, supervisor review and HRBP approval.',
@@ -170,15 +175,15 @@ const translations = {
     'exp1-role':           'Ingeniero de Software Senior',
     'exp1-period':         'Jul 2025 – May 2026',
     'exp1-type':           'Empleado',
-    'exp1-b1':             'Automaticé flujos de auto-nominación para más de 10,000 usuarios, eliminando la intervención manual en el ciclo anual de formación',
+    'exp1-b1':             'Automaticé flujos de auto-nominación que gestionaron más de 10.000 nominaciones e interacciones en ciclos anuales (el último en feb 2026), sin intervención manual',
     'exp1-b2':             'Resolví bugs críticos de throttling en SharePoint que bloqueaban el procesamiento de más de 1,000 registros en operaciones batch',
     'exp2-role':           'Desarrollador SharePoint',
     'exp2-period':         'Dic 2021 – Jul 2025',
     'exp2-type':           'Empleado',
-    'exp2-b1':             'Entregué 9 soluciones SPFx en producción para clientes enterprise de múltiples industrias',
+    'exp2-b1':             'Entregué 9 soluciones SPFx en producción para equipos internos de Claro',
     'exp2-b2':             'Lideré el desarrollo end-to-end de portales SharePoint, flujos automatizados y herramientas de gestión de datos',
     'exp3-role':           'Desarrollador SharePoint',
-    'exp3-period':         'Feb 2025',
+    'exp3-period':         'Desde feb 2025',
     'exp3-type':           'Freelance',
     'exp3-b1':             'Construí el portal intranet principal de P10 Holdings con datos bursátiles en tiempo real via Alphavantage API',
     'exp4-company':        'Freelance Independiente',
@@ -193,6 +198,10 @@ const translations = {
     'exp1-b3':             'Construí soluciones integradas conectando SharePoint con flujos de Power Automate, Outlook y Azure Functions en entornos enterprise',
     'exp1-b4':             'Trabajé con React + TypeScript, Azure DevOps, repositorios GitHub, pipelines de seguridad Veracode e infraestructura basada en Terraform',
     'exp1-company-period': 'Jul 2025 – Presente',
+    'exp1-cr-client':      'Proyectos internos: Credera LATAM',
+    'exp1-cr-role':        'Ingeniero de Software Senior',
+    'exp1-cr-period':      'Oct 2026 – Presente',
+    'exp1-cr-desc':        'Proyectos internos de la compañía, entre ellos la intranet de Credera LATAM en SharePoint Online moderno.',
     'exp1-sw-client':      'Cliente: Southwest Airlines',
     'exp1-sw-role':        'Ingeniero de Software Senior',
     'exp1-sw-period':      'May 2026 – Oct 2026',
@@ -201,8 +210,9 @@ const translations = {
     'exp1-sw-b2':          'Coordiné y publiqué releases de una librería de componentes compartida mediante pipelines automatizados de semantic-release, consumidos por la aplicación de reservas',
     'exp1-sw-b3':          'Mejoré la confiabilidad del CI centralizando los mocks de regresión visual en la librería compartida, reduciendo el mantenimiento y las fallas intermitentes',
     'exp1-sw-b4':          'Apliqué flujos de trabajo asistidos por IA con Kiro y Claude Code para analizar tickets y planear implementaciones, y construí un flujo de Power Automate que envía las notificaciones de MRs de GitLab a Teams para todo el equipo',
-    'exp2-b3':             'Diseñé arquitecturas de componentes y produje documentación de usuario para múltiples proyectos de clientes enterprise',
+    'exp2-b3':             'Diseñé arquitecturas de componentes y produje documentación de usuario para proyectos internos de Claro',
     'exp3-b2':             'Gestioné el contenido del portal mediante listas y bibliotecas de SharePoint, integrando fuentes de datos internas y externas',
+    'exp3-b3':             'Lo lancé en febrero de 2025 y seguí dando soporte al portal en los meses siguientes',
     'exp4-b2':             'Gestioné la entrega end-to-end de proyectos: levantamiento de requerimientos, diseño de soluciones, negociación y desarrollo frontend con JS, jQuery, Bootstrap, HTML5 y CSS3',
     'exp5-b2':             'Administré entornos de SharePoint Online — creé y configuré sitios, listas y Master Pages mientras definía requerimientos técnicos con los clientes',
     'proj-section-title':  'Trabajo ',
@@ -227,14 +237,14 @@ const translations = {
     'form-label-email':    'Correo',
     'form-label-msg':      'Mensaje',
     'form-submit':         'Enviar Mensaje',
-    'hero-cta-cv':         'Descargar CV (PDF)',
+    'hero-cta-cv':         'Descargar CV (PDF, en inglés)',
     'skip-link':           'Saltar al contenido',
     'nav-about':           'Sobre mí',
     'nav-experience':      'Experiencia',
     'nav-projects':        'Trabajo',
     'nav-skills':          'Habilidades',
     'nav-contact':         'Contacto',
-    'certs-title':         'Certificaciones',
+    'certs-title':         'Certificaciones y cursos',
     'cert3-name':          'Curso de Claude Code',
     'cert4-name':          'Desarrollo Web Full Stack nivel Avanzado',
     'cert5-name':          'Curso Power Automate',
@@ -246,7 +256,7 @@ const translations = {
     'hero-location':       'Bogotá, Colombia (UTC-5) · Inglés B2',
     'exp1-client':         'Cliente: AT&T',
     'exp3-client':         'Cliente: P10 Holdings',
-    'exp2-client':         'Clientes como Claro',
+    'exp2-client':         'Cliente: Claro (proyectos internos)',
     'card-client-p6':      'AT&T · Omnicom',
     'card-client-p7':      'AT&T · Omnicom',
     'card-client-p8':      'Southwest Airlines · Omnicom',
@@ -258,10 +268,10 @@ const translations = {
     'hero-lead':           'Jair Coronado construye aplicaciones web y soluciones de Microsoft 365 para ',
     'hero-lead-em':        'grandes empresas.',
     'hero-availability':   'Abierto a trabajo remoto en horario de EE. UU. o reubicación',
-    'proof1-figure':       'Más de 10 soluciones SPFx',
-    'proof1-label':        'en producción',
-    'proof2-figure':       '10.000+ usuarios',
-    'proof2-label':        'en flujos que automaticé en AT&T',
+    'proof1-figure':       'Más de 10 soluciones SharePoint',
+    'proof1-label':        'hechas con SPFx (SharePoint Framework), en producción',
+    'proof2-figure':       '10.000+ nominaciones',
+    'proof2-label':        'e interacciones en flujos que automaticé en AT&T',
     'proj-section-em':     'destacado',
     'case8-desc':          'Funcionalidades en una plataforma de reservas con micro frontends: integraciones de terceros en el flujo de confirmación y pruebas de regresión visual más sólidas en CI.',
     'case7-desc':          'App en Power Apps para nominaciones a programas de formación, con inscripción abierta, revisión del supervisor y aprobación de HRBP.',
@@ -291,6 +301,32 @@ const modalDescs = {
     'project6-desc': 'Desarrollé una plataforma SPFx para AT&T con rutas de aprendizaje personalizadas, seguimiento de crecimiento profesional y herramientas de retención de talento.',
     'project8-desc': 'Desarrollé funcionalidades para una plataforma de reservas de vuelos con arquitectura de micro frontends, integrando componentes de terceros en el flujo de confirmación y fortaleciendo las pruebas de regresión visual en CI. Trabajé con React y TypeScript, apoyado en Kiro y Claude Code para el análisis y la implementación de tickets.',
     'project7-desc': 'Desarrollé una solución en Power Apps para gestionar nominaciones a cursos de formación, incluyendo acceso abierto, revisión de supervisores y aprobación de HRBPs.',
+  },
+};
+
+// Short case notes for the featured projects, shown in the modal under the
+// description. Only facts already stated in Experience. A project without an
+// entry (Future You, for now) simply shows no case block.
+const modalCases = {
+  en: {
+    project8: {
+      role:   'Frontend work on the booking confirmation flow: third-party UI integrations, defect fixes, and releases of the shared component library through semantic-release.',
+      result: 'Steadier CI: visual regression mocks centralized in the shared library, with less maintenance and fewer flaky failures.',
+    },
+    project7: {
+      role:   'Built the Power Apps solution and the automated nomination workflows behind it, from open enrollment to supervisor review and HRBP approval.',
+      result: '10,000+ nominations and interactions handled across annual cycles, the latest in February 2026, with no manual intervention.',
+    },
+  },
+  es: {
+    project8: {
+      role:   'Trabajo frontend en el flujo de confirmación de reserva: integraciones de UI de terceros, corrección de defectos y releases de la librería de componentes compartida con semantic-release.',
+      result: 'Un CI más estable: los mocks de regresión visual quedaron centralizados en la librería compartida, con menos mantenimiento y menos fallas intermitentes.',
+    },
+    project7: {
+      role:   'Desarrollé la solución en Power Apps y los flujos automatizados de nominación que la sostienen, desde la inscripción abierta hasta la revisión del supervisor y la aprobación de HRBP.',
+      result: 'Más de 10.000 nominaciones e interacciones gestionadas en ciclos anuales, la última en febrero de 2026, sin intervención manual.',
+    },
   },
 };
 
@@ -349,6 +385,11 @@ const uiStrings = {
     modalEmpty:  'No additional images available.',
     modalLabel:  (label) => label + ', screenshots',
     imageAlt:    (label, i, n) => label + ', screenshot ' + i + ' of ' + n,
+    menuOpen:    'Open menu',
+    menuClose:   'Close menu',
+    zoomHint:    'Tap a screenshot to open it full size.',
+    caseRole:    'My part',
+    caseResult:  'Result',
   },
   es: {
     docTitle:    'Jair Y. Coronado A. · Ingeniero de Software, SharePoint y Microsoft 365',
@@ -363,6 +404,11 @@ const uiStrings = {
     modalEmpty:  'No hay imágenes adicionales disponibles.',
     modalLabel:  (label) => label + ', capturas',
     imageAlt:    (label, i, n) => label + ', captura ' + i + ' de ' + n,
+    menuOpen:    'Abrir menú',
+    menuClose:   'Cerrar menú',
+    zoomHint:    'Toca una captura para verla a tamaño completo.',
+    caseRole:    'Mi parte',
+    caseResult:  'Resultado',
   },
 };
 
@@ -525,8 +571,29 @@ function renderModal(base) {
     modalContent.appendChild(desc);
   }
 
+  // Placed after the first screenshot: that picture travels from the page and
+  // must stay inside the panel, even on a short window.
+  const caseNote = (modalCases[document.documentElement.lang] || modalCases.en)[base];
+  let caseList = null;
+  if (caseNote) {
+    caseList = document.createElement('dl');
+    caseList.className = 'modal-case';
+    [[ui.caseRole, caseNote.role], [ui.caseResult, caseNote.result]].forEach(([term, text]) => {
+      const dt = document.createElement('dt');
+      dt.textContent = term;
+      const dd = document.createElement('dd');
+      dd.textContent = text;
+      caseList.append(dt, dd);
+    });
+  }
+
   const images = projectImages[base + '-images'];
   if (images && images.length > 0) {
+    // Only shown on touch screens, where the screenshots are too small to read.
+    const hint = document.createElement('p');
+    hint.className = 'modal-zoom-hint';
+    hint.textContent = ui.zoomHint;
+    modalContent.appendChild(hint);
     images.forEach((image, i) => {
       const img = document.createElement('img');
       // The first image is part of the animation, so it must be painted in
@@ -538,8 +605,10 @@ function renderModal(base) {
       img.alt = ui.imageAlt(label, i + 1, images.length);
       img.src = image.src;
       modalContent.appendChild(img);
+      if (i === 0 && caseList) modalContent.appendChild(caseList);
     });
   } else {
+    if (caseList) modalContent.appendChild(caseList);
     const empty = document.createElement('p');
     empty.className = 'modal-empty';
     empty.textContent = ui.modalEmpty;
@@ -691,6 +760,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (metaDesc) metaDesc.setAttribute('content', ui.docDesc);
     const mainNavEl = document.getElementById('mainNav');
     if (mainNavEl) mainNavEl.setAttribute('aria-label', ui.navLabel);
+    const menuBtn = document.getElementById('menuToggle');
+    if (menuBtn) {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-label', open ? ui.menuClose : ui.menuOpen);
+    }
     document.querySelectorAll('.card-cue').forEach((cue) => {
       cue.firstChild.nodeValue = ui.cardCue + ' ';
     });
@@ -793,7 +867,45 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.target === this) window.closeModal();
   });
 
+  // On touch screens a screenshot opens full size in a new tab, where it can
+  // be pinch-zoomed. On a desktop the modal already shows it large enough.
+  const coarsePointer = window.matchMedia('(pointer: coarse)');
+  document.getElementById('modal-content').addEventListener('click', function (e) {
+    const img = e.target.closest('img');
+    if (!img || !coarsePointer.matches) return;
+    window.open(img.currentSrc || img.src, '_blank', 'noopener');
+  });
+
+  // ── Mobile menu ──
+  const menuToggle = document.getElementById('menuToggle');
+  const navList = document.getElementById('navLinks');
+
+  function setMenu(open) {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? currentUi().menuClose : currentUi().menuOpen);
+    navList.classList.toggle('open', open);
+  }
+
+  function menuOpen() {
+    return menuToggle.getAttribute('aria-expanded') === 'true';
+  }
+
+  menuToggle.addEventListener('click', () => setMenu(!menuOpen()));
+  navList.addEventListener('click', (e) => {
+    if (e.target.closest('.nav-link')) setMenu(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (menuOpen() && !mainNav.contains(e.target)) setMenu(false);
+  });
+  // Widening past the breakpoint shows the inline links, so the panel resets.
+  window.matchMedia('(max-width: 768px)').addEventListener('change', () => setMenu(false));
+
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuOpen()) {
+      setMenu(false);
+      menuToggle.focus();
+      return;
+    }
     if (e.key === 'Escape') window.closeModal();
     // stepModal finishes a pending open first and ignores a closed modal.
     else if (e.key === 'ArrowLeft' && modalActive()) window.stepModal(-1);
